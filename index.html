@@ -515,11 +515,13 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   stroke-width: 2.5;
   stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 1; stroke-dashoffset: 1;
-  transition: stroke-dashoffset .5s cubic-bezier(.3, .7, .3, 1);
+  opacity: 0;
+  transition: stroke-dashoffset .5s cubic-bezier(.3, .7, .3, 1), opacity .12s ease;
 }
-.check-tick.tick-b { stroke-width: 1.2; opacity: .75; transition-delay: .05s; }
+.check-tick.tick-b { stroke-width: 1.2; transition-delay: .05s, .05s; }
 .check-item[aria-pressed="true"] .check-box { border-color: rgba(27, 61, 66, .82); background: rgba(223, 130, 95, .08); }
-.check-item[aria-pressed="true"] .check-tick { stroke-dashoffset: 0; }
+.check-item[aria-pressed="true"] .check-tick { stroke-dashoffset: 0; opacity: 1; }
+.check-item[aria-pressed="true"] .check-tick.tick-b { opacity: .75; }
 .check-text {
   font-family: var(--serif);
   font-size: 16px; font-weight: 500; letter-spacing: .01em;
