@@ -251,7 +251,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 }
 .ripple {
   position: absolute;
-  left: 50%; top: 46%;
+  left: 49%; top: 57%;
   width: 30%; aspect-ratio: 1;
   border-radius: 50%;
   border: 1px solid rgba(27, 61, 66, .40);
@@ -391,46 +391,56 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 
 .breath-wrap {
   position: relative;
-  width: 300px; height: 300px;
-  margin: 8px auto 0;
+  margin: 14px auto 0;
+  display: flex; flex-direction: column; align-items: center;
+}
+.breath-status {
+  margin: 0 0 18px;
+  min-height: 1.4em;
+  font-family: var(--serif);
+  font-size: 21px; font-weight: 500; line-height: 1.35;
+  letter-spacing: .02em;
+  color: #1b3d42;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+}
+.breath-stage {
+  position: relative;
+  width: 232px; height: 232px;
   display: grid; place-items: center;
+}
+.breath-guide {
+  position: absolute; left: 50%; top: 50%;
+  width: 232px; height: 232px;
+  margin: -116px 0 0 -116px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(27, 61, 66, .24);
+  pointer-events: none;
 }
 .breath-orb {
   position: absolute; left: 50%; top: 50%;
-  width: 0; height: 0;
+  width: 229px; height: 229px;
   z-index: 0;
   pointer-events: none;
-  transform: scale(1);
+  border-radius: 50%;
+  background: rgba(223, 130, 95, .85);
+  transform: translate(-50%, -50%) scale(.58);
+  transform-origin: center;
   transition: transform 6s cubic-bezier(.37, 0, .36, 1);
   will-change: transform;
 }
 .breath-orb.is-inhale {
-  transform: scale(1.5);
+  transform: translate(-50%, -50%) scale(1);
   transition: transform 4s cubic-bezier(.37, 0, .36, 1);
 }
 .breath-orb.is-exhale {
-  transform: scale(1);
+  transform: translate(-50%, -50%) scale(.58);
   transition: transform 6s cubic-bezier(.37, 0, .36, 1);
-}
-.breath-aura,
-.breath-core {
-  position: absolute; left: 0; top: 0;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-.breath-aura {
-  width: 176px; height: 176px;
-  background: #fbd8c5;
-  opacity: .8;
-  box-shadow: 0 0 0 12px rgba(251, 216, 197, .3);
-}
-.breath-core {
-  width: 124px; height: 124px;
-  background: rgba(223, 130, 95, .86);
 }
 .breath-btn {
   position: relative; z-index: 1;
-  width: 152px; height: 152px;
+  width: 100%; height: 100%;
   padding: 0; border: 0; border-radius: 50%;
   background: transparent;
   display: inline-flex; align-items: center; justify-content: center;
@@ -440,24 +450,8 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
-.breath-label {
-  position: relative; z-index: 2;
-  font-family: var(--serif);
-  font-size: 30px; font-weight: 500; line-height: 1;
-  letter-spacing: .04em;
-  color: var(--ink);
-  text-align: center;
-  pointer-events: none;
-  word-break: keep-all;
-  transition: font-size .3s ease, letter-spacing .3s ease;
-}
-.breath-label.is-phrase {
-  width: 100px;
-  font-size: 12.5px; letter-spacing: .06em; line-height: 1.55;
-  color: var(--ink-70);
-}
 .breath-meta {
-  margin: 2px 0 26px;
+  margin: 18px 0 26px;
   padding: 0 8px;
   text-align: center;
   font-size: 12px; line-height: 1.7; letter-spacing: .03em;
@@ -575,24 +569,53 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  max-width: 312px;
-  margin: 0 auto;
+  max-width: 320px;
+  margin: 16px auto 0;
   transition: grid-template-rows .65s cubic-bezier(.25, .8, .25, 1), opacity .5s ease;
 }
 .gift-note.is-open { grid-template-rows: 1fr; opacity: 1; }
 .gift-note-inner { overflow: hidden; }
-.gift-note-inner p {
-  margin: 14px 0 0;
-  font-size: 14px; line-height: 1.85;
+.gift-card {
+  margin: 2px 0 6px;
+  padding: 18px 20px 20px;
+  background: rgba(255, 255, 255, .45);
+  border: 1px solid rgba(27, 61, 66, .12);
+  border-radius: 10px;
+  text-align: left;
+}
+.gift-list { list-style: none; margin: 0; padding: 0; }
+.gift-list li {
+  position: relative;
+  padding-left: 17px;
+  font-family: var(--serif);
+  font-size: 16px; font-weight: 500; line-height: 1.8;
+  letter-spacing: .01em;
   color: var(--ink);
   word-break: keep-all;
 }
-.gift-note-inner .gift-sub {
-  margin-top: 8px;
-  font-size: 12.5px; line-height: 1.8;
-  color: var(--ink-55);
+.gift-list li::before {
+  content: "";
+  position: absolute; left: 2px; top: .86em;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent);
+  opacity: .82;
 }
-.gift-note-inner p:last-child { padding-bottom: 4px; }
+.gift-divider { height: 1px; background: rgba(27, 61, 66, .13); margin: 13px 0 14px; }
+.gift-desc {
+  margin: 0;
+  font-size: 15px; line-height: 1.85;
+  color: var(--ink-70);
+  word-break: keep-all;
+}
+.gift-desc span { display: block; }
+.gift-close {
+  margin: 13px 0 0;
+  font-family: var(--serif);
+  font-size: 16px; font-weight: 600; line-height: 1.6;
+  letter-spacing: .01em;
+  color: #c86d49;
+  word-break: keep-all;
+}
 
 /* =========================================================
    5. FOUR SMALL SINGING BOWLS
@@ -886,31 +909,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 
     <div class="bowl-stage" id="bowlStage">
       <button class="bowl-btn" id="bowlBtn" type="button" aria-label="싱잉볼 울리기">
-        <svg class="bowl-art" viewBox="40 100 280 200" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="bowlBody" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#e8a88d"/>
-              <stop offset=".55" stop-color="#e29679"/>
-              <stop offset="1" stop-color="#df825f"/>
-            </linearGradient>
-          </defs>
-          <!-- cushion -->
-          <ellipse cx="180" cy="254" rx="124" ry="34" fill="#ecd9c6" stroke="#1b3d42" stroke-width="1.8"/>
-          <ellipse cx="180" cy="247" rx="103" ry="23" fill="#f7eadc" stroke="#1b3d42" stroke-opacity=".22" stroke-width="1.1"/>
-          <path d="M72 263 C 114 281 246 281 288 263" fill="none" stroke="#1b3d42" stroke-opacity=".26" stroke-width="1.1" stroke-linecap="round"/>
-          <!-- contact shadow -->
-          <ellipse cx="180" cy="236" rx="88" ry="12" fill="#1b3d42" fill-opacity=".16"/>
-          <!-- bowl body -->
-          <path d="M80 136 C 81 182 103 224 150 236 C 164 239.5 196 239.5 210 236 C 257 224 279 182 280 136 Z" fill="url(#bowlBody)" stroke="#1b3d42" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M280 136 C 279 182 257 224 210 236 C 248 221 267 182 268 136 Z" fill="#c96d4b" fill-opacity=".32"/>
-          <path d="M80 136 C 81 182 103 224 150 236 C 114 218 93 182 92 136 Z" fill="#fbe0cd" fill-opacity=".5"/>
-          <path d="M156 237.5 C 170 240.5 190 240.5 204 237.5" fill="none" stroke="#1b3d42" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/>
-          <!-- rim -->
-          <ellipse cx="180" cy="136" rx="100" ry="25" fill="#f4efe6" stroke="#1b3d42" stroke-width="2.2"/>
-          <ellipse cx="180" cy="137.5" rx="84" ry="17.5" fill="#df825f" fill-opacity=".26" stroke="#df825f" stroke-opacity=".78" stroke-width="1.2"/>
-          <ellipse cx="180" cy="140" rx="62" ry="9.5" fill="#1b3d42" fill-opacity=".12"/>
-          <path d="M112 127 C 142 117 218 117 248 127" fill="none" stroke="#1b3d42" stroke-opacity=".2" stroke-width="1.1" stroke-linecap="round"/>
-        </svg>
+        <img class="bowl-art" id="bowlArt" src="hero-bowl.webp" width="668" height="430" alt="" aria-hidden="true" draggable="false">
       </button>
       <div class="ripple-field" id="rippleField" aria-hidden="true"></div>
     </div>
@@ -979,12 +978,14 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     <p class="letter-sign reveal">혜빈의 편지에서</p>
 
     <div class="breath-wrap reveal">
-      <div class="breath-orb" id="breathOrb" aria-hidden="true"><span class="breath-aura"></span><span class="breath-core"></span></div>
-      <button class="breath-btn" id="breathBtn" type="button" aria-label="호흡하기. 누르고 있으면 4초 동안 들이쉬고, 떼면 6초 동안 내쉽니다.">
-        <span class="breath-label" id="breathLabel">숨</span>
-      </button>
+      <p class="breath-status" id="breathStatus">누르고 시작</p>
+      <div class="breath-stage">
+        <div class="breath-guide" aria-hidden="true"></div>
+        <div class="breath-orb" id="breathOrb" aria-hidden="true"></div>
+        <button class="breath-btn" id="breathBtn" type="button" aria-label="호흡하기. 누르고 있으면 4초 동안 들이쉬고, 떼면 6초 동안 내쉽니다."></button>
+      </div>
     </div>
-    <p class="breath-meta reveal"><span id="breathCount">호흡 0 / 3</span><span class="meta-dot">·</span><span>누르고 4초 들이쉬고, 떼면 6초 내쉬어요</span></p>
+    <p class="breath-meta reveal"><span id="breathCount">호흡 0 / 3</span><span class="meta-dot">·</span><span>선까지 채워 들이쉬고, 떼면 6초 내쉬어요</span></p>
 
     <ol class="questions">
       <li class="question reveal">
@@ -1061,8 +1062,15 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
       <p class="gift-hint" id="giftHint" aria-hidden="true">상자를 눌러 보세요</p>
       <div class="gift-note" id="giftNote" aria-hidden="true">
         <div class="gift-note-inner">
-          <p>정성이 담긴 신년 카드 한 장, 마음을 담은 작은 선물 하나. 누구에게 갈지 모르는 랜덤 나눔이에요.</p>
-          <p class="gift-sub">서로에게 작은 기쁨과 응원이 될 수 있도록 정성껏 준비해 주세요.</p>
+          <div class="gift-card">
+            <ul class="gift-list">
+              <li>정성이 담긴 신년 카드</li>
+              <li>마음을 담은 작은 선물</li>
+            </ul>
+            <div class="gift-divider" aria-hidden="true"></div>
+            <p class="gift-desc"><span>누구에게 갈지 모르는 랜덤 나눔으로 진행됩니다.</span><span>서로에게 작은 기쁨과 응원이 되도록 정성껏 준비해 주세요.</span></p>
+            <p class="gift-close">저는 만들어서 갈게요. :)</p>
+          </div>
         </div>
       </div>
     </div>
@@ -1587,7 +1595,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 
   function stageCenter() {
     var r = bowlStage.getBoundingClientRect();
-    return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.44, w: r.width };
+    return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.56, w: r.width };
   }
 
   bowlBtn.addEventListener('pointerdown', function (e) {
@@ -1666,47 +1674,83 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
      soft layered flat circles that grow and shrink
      --------------------------------------------------------- */
   var breathBtn = document.getElementById('breathBtn');
-  var breathLabel = document.getElementById('breathLabel');
+  var breathStatus = document.getElementById('breathStatus');
   var breathCountEl = document.getElementById('breathCount');
   var breathOrb = document.getElementById('breathOrb');
   var questions = Array.prototype.slice.call(document.querySelectorAll('.question'));
 
-  function setBreathLabel(text, phrase) {
-    breathLabel.textContent = text;
-    breathLabel.classList.toggle('is-phrase', !!phrase);
+  var BREATH_IN_MS = 4000;
+  var BREATH_OUT_MS = 6000;
+  var BREATH_IDLE_TEXT = '누르고 시작';
+
+  function setBreathStatus(text) {
+    breathStatus.textContent = text;
   }
 
   var breathCount = 0;
   var breathState = 'idle'; // idle | inhale | exhale
   var breathStart = 0;
-  var inhaleFullTimer = null;
+  var breathFull = false;
+  var breathRaf = 0;
   var exhaleTimer = null;
   var breathKey = false;
+
+  function stopBreathTicker() {
+    if (breathRaf) {
+      cancelAnimationFrame(breathRaf);
+      breathRaf = 0;
+    }
+  }
+
+  function breathTick() {
+    breathRaf = 0;
+    if (breathState === 'idle') return;
+    var elapsed = performance.now() - breathStart;
+    if (breathState === 'inhale') {
+      if (elapsed >= BREATH_IN_MS) {
+        if (!breathFull) {
+          breathFull = true;
+          setBreathStatus('천천히 떼어 보세요');
+        }
+      } else {
+        setBreathStatus('들이쉬는 중 · ' + Math.max(1, Math.ceil((BREATH_IN_MS - elapsed) / 1000)));
+      }
+    } else if (breathState === 'exhale') {
+      var remain = BREATH_OUT_MS - elapsed;
+      if (remain > 0) {
+        setBreathStatus('내쉬는 중 · ' + Math.max(1, Math.ceil(remain / 1000)));
+      }
+    }
+    breathRaf = requestAnimationFrame(breathTick);
+  }
+
+  function startBreathTicker() {
+    stopBreathTicker();
+    breathRaf = requestAnimationFrame(breathTick);
+  }
 
   function startInhale() {
     if (breathState !== 'idle') return;
     ensureAudio();
     breathState = 'inhale';
     breathStart = performance.now();
+    breathFull = false;
     breathOrb.classList.remove('is-exhale');
     breathOrb.classList.add('is-inhale');
-    setBreathLabel('들이쉬는 중', true);
-    window.clearTimeout(inhaleFullTimer);
-    inhaleFullTimer = window.setTimeout(function () {
-      if (breathState === 'inhale') setBreathLabel('천천히 내쉬어요', true);
-    }, 4000);
+    setBreathStatus('들이쉬는 중 · 4');
+    startBreathTicker();
   }
 
   function resetBreath() {
-    window.clearTimeout(inhaleFullTimer);
+    stopBreathTicker();
+    window.clearTimeout(exhaleTimer);
     breathState = 'idle';
     breathOrb.classList.remove('is-inhale', 'is-exhale');
-    setBreathLabel('숨', false);
+    setBreathStatus(BREATH_IDLE_TEXT);
   }
 
   function endInhale() {
     if (breathState !== 'inhale') return;
-    window.clearTimeout(inhaleFullTimer);
     var held = performance.now() - breathStart;
     if (held < 400) {
       resetBreath();
@@ -1716,10 +1760,12 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     breathState = 'exhale';
     breathOrb.classList.remove('is-inhale');
     breathOrb.classList.add('is-exhale');
-    setBreathLabel('내쉬는 중', true);
+    setBreathStatus('내쉬는 중 · 6');
+    startBreathTicker();
     window.clearTimeout(exhaleTimer);
     exhaleTimer = window.setTimeout(function () {
       if (breathState !== 'exhale') return;
+      stopBreathTicker();
       breathState = 'idle';
       breathOrb.classList.remove('is-exhale');
       if (breathCount < 3) {
@@ -1728,9 +1774,9 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
         questions.forEach(function (q, i) { q.classList.toggle('is-awake', i < breathCount); });
         playChime(breathCount === 1 ? 523.25 : breathCount === 2 ? 587.33 : 659.25, { gain: 0.09, decay: 1.5 });
       }
-      if (breathCount >= 3) setBreathLabel('고요히, 세 번의 호흡', true);
-      else setBreathLabel('숨', false);
-    }, 6000);
+      if (breathCount >= 3) setBreathStatus('고요히, 세 번의 호흡');
+      else setBreathStatus(BREATH_IDLE_TEXT);
+    }, BREATH_OUT_MS);
   }
   breathBtn.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
