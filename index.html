@@ -236,7 +236,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 .bowl-btn.is-rubbing { cursor: grab; }
 
 .bowl-btn.is-ringing .bowl-art {
-  transform-origin: 50% 58%;
+  transform-origin: 43.6% 52%;
   animation: bowlPulse 1.15s ease-out;
 }
 @keyframes bowlPulse {
@@ -251,7 +251,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 }
 .ripple {
   position: absolute;
-  left: 49%; top: 57%;
+  left: 43.6%; top: 49%;
   width: 30%; aspect-ratio: 1;
   border-radius: 50%;
   border: 1px solid rgba(27, 61, 66, .40);
@@ -415,25 +415,25 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 }
 .breath-stage {
   position: relative;
-  width: 232px; height: 232px;
+  width: 240px; height: 240px;
   display: grid; place-items: center;
 }
+/* outer 1px guide ring — the full-inhale target */
 .breath-guide {
   position: absolute; left: 50%; top: 50%;
-  width: 232px; height: 232px;
-  margin: -116px 0 0 -116px;
+  width: 224px; height: 224px;
+  margin: -112px 0 0 -112px;
   border-radius: 50%;
-  border: 1.5px solid rgba(27, 61, 66, .24);
+  border: 1px solid rgba(24, 36, 30, .30);
   pointer-events: none;
 }
+/* breathing group: hollow hairline ink ring + diffused watercolor halo */
 .breath-orb {
   position: absolute; left: 50%; top: 50%;
-  width: 229px; height: 229px;
+  width: 208px; height: 208px;
   z-index: 0;
   pointer-events: none;
-  border-radius: 50%;
-  background: rgba(223, 130, 95, .85);
-  transform: translate(-50%, -50%) scale(.58);
+  transform: translate(-50%, -50%) scale(.54);
   transform-origin: center;
   transition: transform 6s cubic-bezier(.37, 0, .36, 1);
   will-change: transform;
@@ -443,8 +443,26 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   transition: transform 4s cubic-bezier(.37, 0, .36, 1);
 }
 .breath-orb.is-exhale {
-  transform: translate(-50%, -50%) scale(.58);
+  transform: translate(-50%, -50%) scale(.54);
   transition: transform 6s cubic-bezier(.37, 0, .36, 1);
+}
+.breath-wash {
+  position: absolute; left: 50%; top: 50%;
+  width: 110%; height: 110%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  overflow: visible;
+  mix-blend-mode: multiply;
+  opacity: .8;
+  transition: opacity 6s ease;
+}
+.breath-orb.is-inhale .breath-wash { opacity: 1; transition: opacity 4s cubic-bezier(.37, 0, .36, 1); }
+.breath-orb.is-exhale .breath-wash { opacity: .8; transition: opacity 6s ease; }
+.breath-ring {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  border: 1.2px solid #18241e;
+  pointer-events: none;
 }
 .breath-btn {
   position: relative; z-index: 1;
@@ -911,7 +929,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 
     <div class="bowl-stage" id="bowlStage">
       <button class="bowl-btn" id="bowlBtn" type="button" aria-label="싱잉볼 울리기 — 톡 치거나 테두리를 문질러 보세요">
-        <img class="bowl-art" id="bowlArt" src="hero-bowl.webp" width="668" height="430" alt="" aria-hidden="true" draggable="false">
+        <img class="bowl-art" id="bowlArt" src="hero-bowl-c.webp" width="668" height="430" alt="" aria-hidden="true" draggable="false">
       </button>
       <svg class="rim-light" id="rimLight" viewBox="0 0 668 430" aria-hidden="true" focusable="false">
         <path class="rim-arc soft" id="rimArcSoft" d=""/>
@@ -986,7 +1004,53 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
       <p class="breath-status" id="breathStatus">누르고 시작</p>
       <div class="breath-stage">
         <div class="breath-guide" aria-hidden="true"></div>
-        <div class="breath-orb" id="breathOrb" aria-hidden="true"></div>
+        <div class="breath-orb" id="breathOrb" aria-hidden="true">
+          <svg class="breath-wash" viewBox="0 0 240 240" focusable="false" aria-hidden="true">
+            <defs>
+              <radialGradient id="bwApricot" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#d69a75" stop-opacity=".68"/>
+                <stop offset="42%" stop-color="#e5b89b" stop-opacity=".52"/>
+                <stop offset="76%" stop-color="#e5b89b" stop-opacity=".20"/>
+                <stop offset="100%" stop-color="#e5b89b" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="bwSage" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#83a08c" stop-opacity=".62"/>
+                <stop offset="42%" stop-color="#96ab9b" stop-opacity=".48"/>
+                <stop offset="76%" stop-color="#96ab9b" stop-opacity=".19"/>
+                <stop offset="100%" stop-color="#96ab9b" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="bwWash" x="-18%" y="-18%" width="136%" height="136%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency=".021" numOctaves="3" seed="11" result="t"/>
+                <feDisplacementMap in="SourceGraphic" in2="t" scale="26" xChannelSelector="R" yChannelSelector="G" result="d"/>
+                <feGaussianBlur in="d" stdDeviation="3.2"/>
+              </filter>
+              <filter id="bwMist" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="4" result="t"/>
+                <feDisplacementMap in="SourceGraphic" in2="t" scale="20" xChannelSelector="R" yChannelSelector="G" result="d"/>
+                <feGaussianBlur in="d" stdDeviation="9"/>
+              </filter>
+            </defs>
+            <g filter="url(#bwMist)" opacity=".5">
+              <circle cx="120" cy="120" r="82" fill="none" stroke="#e5b89b" stroke-opacity=".34" stroke-width="40"/>
+              <circle cx="120" cy="120" r="84" fill="none" stroke="#96ab9b" stroke-opacity=".3" stroke-width="34" stroke-dasharray="150 260" stroke-dashoffset="-120" transform="rotate(20 120 120)"/>
+            </g>
+            <g filter="url(#bwWash)">
+              <ellipse cx="36.5" cy="131.5" rx="42" ry="29" fill="url(#bwApricot)" fill-opacity="0.78" transform="rotate(262.0 36.5 131.5)"/>
+              <ellipse cx="44.4" cy="88.5" rx="44" ry="30" fill="url(#bwApricot)" fill-opacity="0.86" transform="rotate(293.0 44.4 88.5)"/>
+              <ellipse cx="72.9" cy="50.4" rx="42" ry="28" fill="url(#bwApricot)" fill-opacity="0.72" transform="rotate(326.0 72.9 50.4)"/>
+              <ellipse cx="116.3" cy="34.2" rx="44" ry="28" fill="url(#bwApricot)" fill-opacity="0.82" transform="rotate(358.0 116.3 34.2)"/>
+              <ellipse cx="161.9" cy="45.5" rx="40" ry="26" fill="url(#bwApricot)" fill-opacity="0.62" transform="rotate(390.0 161.9 45.5)"/>
+              <ellipse cx="194.6" cy="76.0" rx="36" ry="24" fill="url(#bwApricot)" fill-opacity="0.50" transform="rotate(420.0 194.6 76.0)"/>
+              <ellipse cx="49.5" cy="163.0" rx="34" ry="22" fill="url(#bwApricot)" fill-opacity="0.40" transform="rotate(238.0 49.5 163.0)"/>
+              <ellipse cx="207.2" cy="132.2" rx="36" ry="24" fill="url(#bwSage)" fill-opacity="0.60" transform="rotate(98.0 207.2 132.2)"/>
+              <ellipse cx="189.6" cy="170.5" rx="40" ry="27" fill="url(#bwSage)" fill-opacity="0.78" transform="rotate(126.0 189.6 170.5)"/>
+              <ellipse cx="155.0" cy="198.6" rx="44" ry="28" fill="url(#bwSage)" fill-opacity="0.82" transform="rotate(156.0 155.0 198.6)"/>
+              <ellipse cx="111.4" cy="205.8" rx="44" ry="28" fill="url(#bwSage)" fill-opacity="0.80" transform="rotate(186.0 111.4 205.8)"/>
+              <ellipse cx="72.1" cy="186.3" rx="40" ry="27" fill="url(#bwSage)" fill-opacity="0.72" transform="rotate(216.0 72.1 186.3)"/>
+            </g>
+          </svg>
+          <div class="breath-ring" aria-hidden="true"></div>
+        </div>
         <button class="breath-btn" id="breathBtn" type="button" aria-label="호흡하기. 누르고 있으면 4초 동안 들이쉬고, 떼면 6초 동안 내쉽니다."></button>
       </div>
     </div>
@@ -1688,8 +1752,8 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   var rubRaf = 0;
   var rubLastMove = 0;
   var rimTheta = -0.9;
-  // rim ellipse in hero-bowl.webp's 668x430 coordinate space
-  var RIM = { cx: 312, cy: 152, rx: 262, ry: 49 };
+  // rim ellipse in hero-bowl-c.webp's 668x430 coordinate space
+  var RIM = { cx: 291, cy: 107, rx: 189, ry: 67 };
 
   function spawnRipple(delay, scale, warm) {
     var el = document.createElement('span');
