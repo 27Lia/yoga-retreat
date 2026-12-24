@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
 <title>After YOGA Retreat · 2027년 1월 9일(토)~10일(일) 청평자연휴양림</title>
 <meta name="description" content="2027년 1월 9일(토)~10일(일), 청평자연휴양림에서 열리는 1박 2일 요가 리트릿에 초대합니다.">
 <meta property="og:type" content="website">
@@ -221,7 +222,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   width: 100%;
   padding: 0; border: 0; background: transparent;
   cursor: pointer;
-  touch-action: none;
+  touch-action: pan-y;
   -webkit-touch-callout: none;
   user-select: none;
   -webkit-user-select: none;
@@ -508,7 +509,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   background: transparent;
   display: inline-flex; align-items: center; justify-content: center;
   cursor: pointer;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
@@ -524,7 +525,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 }
 .breath-meta .meta-dot { margin: 0 6px; opacity: .6; }
 
-.questions { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.questions { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .question {
   display: flex; align-items: center; gap: 14px;
   padding: 15px 0;
@@ -981,7 +982,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 
     <div class="bowl-stage" id="bowlStage">
       <button class="bowl-btn" id="bowlBtn" type="button" aria-label="싱잉볼 울리기 — 톡 치거나 테두리를 문질러 보세요">
-        <img class="bowl-art" id="bowlArt" src="hero-bowl-c.webp" width="668" height="430" alt="" aria-hidden="true" draggable="false">
+        <img class="bowl-art" id="bowlArt" src="hero-bowl-c.webp?v=20261224-starfix" width="668" height="430" alt="" aria-hidden="true" draggable="false">
       </button>
       <svg class="rim-light" id="rimLight" viewBox="0 0 668 430" aria-hidden="true" focusable="false">
         <path class="rim-arc soft" id="rimArcSoft" d=""/>
@@ -1060,6 +1061,22 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     <p class="letter-body reveal">수많은 질문의 답을 손안의 작은 화면에서 빠르게 얻는 요즘이지만, 잠시 바깥을 향하던 시선을 거두고 내 안의 목소리에 귀 기울여 보려 합니다.</p>
     <p class="letter-body reveal">쉼 없이 변화하는 세상의 속도에 휩쓸리기보다, 잠시 그 흐름에서 한 발짝 물러나 보려 합니다.</p>
 
+    <ol class="questions">
+      <li class="question reveal">
+        <span class="q-num" aria-hidden="true">01</span>
+        <span class="q-text">내 안에 머무는 감정은 무엇인지</span>
+      </li>
+      <li class="question reveal">
+        <span class="q-num" aria-hidden="true">02</span>
+        <span class="q-text">나는 지금 어떤 마음으로 살아가고 있는지</span>
+      </li>
+      <li class="question reveal">
+        <span class="q-num" aria-hidden="true">03</span>
+        <span class="q-text">진정으로 내가 원하는 것은 무엇인지</span>
+      </li>
+    </ol>
+    <p class="letter-ask reveal">스스로에게 이런 질문을 던져본 적 있으신가요?</p>
+
     <div class="breath-wrap reveal">
       <p class="breath-status" id="breathStatus">누르고 시작</p>
       <div class="breath-stage">
@@ -1115,22 +1132,6 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
       </div>
     </div>
     <p class="breath-meta reveal"><span id="breathCount">호흡 0 / 3</span><span class="meta-dot">·</span><span>선까지 채워 들이쉬고, 떼면 6초 내쉬어요</span></p>
-
-    <ol class="questions">
-      <li class="question reveal">
-        <span class="q-num" aria-hidden="true">01</span>
-        <span class="q-text">내 안에 머무는 감정은 무엇인지</span>
-      </li>
-      <li class="question reveal">
-        <span class="q-num" aria-hidden="true">02</span>
-        <span class="q-text">나는 지금 어떤 마음으로 살아가고 있는지</span>
-      </li>
-      <li class="question reveal">
-        <span class="q-num" aria-hidden="true">03</span>
-        <span class="q-text">진정으로 내가 원하는 것은 무엇인지</span>
-      </li>
-    </ol>
-    <p class="letter-ask reveal">스스로에게 이런 질문을 던져본 적 있으신가요?</p>
   </section>
 
   <!-- ================= 4. CHECKLIST & GIFT ================= -->
@@ -1144,7 +1145,6 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
       <h2 class="sec-title" id="prepare-title">가볍게 챙겨 오세요</h2>
       <span class="check-count" aria-live="polite"><span id="checkCount">0</span> / 4</span>
     </div>
-    <p class="sec-intro reveal">하나씩 눌러 확인해 보세요.</p>
 
     <ul class="check-list reveal">
       <li>
@@ -1174,7 +1174,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     </ul>
 
     <div class="gift">
-      <p class="gift-title reveal">선물 상자 속에는 무엇이 있을까요</p>
+      <p class="gift-title reveal">만나서 반갑소 선물 속에는 뭐가 들어 있을까요</p>
       <button class="gift-btn" id="giftBtn" type="button" aria-expanded="false" aria-controls="giftNote" aria-label="선물 상자 열어 보기">
         <svg class="gift-art" viewBox="0 0 160 132" aria-hidden="true" focusable="false">
           <ellipse cx="80" cy="120" rx="44" ry="5" fill="#1b3d42" fill-opacity=".08"/>
@@ -1299,7 +1299,6 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
           <circle cx="158" cy="132" r=".7" opacity=".26"/>
           <circle cx="378" cy="220" r=".9" opacity=".3"/>
           <circle cx="22" cy="246" r="1" opacity=".32"/>
-          <circle cx="252" cy="188" r=".7" opacity=".24"/>
           <circle cx="108" cy="330" r=".8" opacity=".22"/>
           <circle cx="344" cy="352" r=".8" opacity=".26"/>
           <circle cx="52" cy="442" r=".9" opacity=".24"/>
@@ -1310,11 +1309,6 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
           <circle cx="240" cy="648" r=".9" opacity=".22"/>
           <circle cx="134" cy="704" r=".7" opacity=".18"/>
           <circle cx="320" cy="722" r=".8" opacity=".2"/>
-        </g>
-        <g fill="#fbe3cf">
-          <path d="M338 112 l1.4 4.1 4.1 1.4 -4.1 1.4 -1.4 4.1 -1.4 -4.1 -4.1 -1.4 4.1 -1.4 z" opacity=".5"/>
-          <path d="M72 196 l1.1 3.1 3.1 1.1 -3.1 1.1 -1.1 3.1 -1.1 -3.1 -3.1 -1.1 3.1 -1.1 z" opacity=".4"/>
-          <path d="M262 398 l1 2.8 2.8 1 -2.8 1 -1 2.8 -1 -2.8 -2.8 -1 2.8 -1 z" opacity=".36"/>
         </g>
       </svg>
     </div>
@@ -1983,6 +1977,8 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
       lastTime: performance.now(),
       lastX: e.clientX,
       lastY: e.clientY,
+      startX: e.clientX,
+      startY: e.clientY,
       acc: 0,
       moved: 0,
       speed: 0
@@ -1993,6 +1989,14 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 
   bowlBtn.addEventListener('pointermove', function (e) {
     if (!pointer || e.pointerId !== pointer.id) return;
+    // A clearly vertical drag is the page scrolling (touch-action: pan-y),
+    // not a rim rub — step aside so the scroll is never fought or left half-rubbed.
+    var totalDx = e.clientX - pointer.startX;
+    var totalDy = e.clientY - pointer.startY;
+    if (!rubbing && Math.abs(totalDy) > 16 && Math.abs(totalDy) > Math.abs(totalDx) * 1.5) {
+      endPointer(e);
+      return;
+    }
     var now = performance.now();
     var info = rimInfo(e);
     var dx = e.clientX - pointer.lastX;
@@ -2059,7 +2063,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   // the bowl stage so the silent checklist and gift box never touch audio.
   bowlStage.addEventListener('touchstart', function () {
     ensureAudio();
-  }, { passive: false });
+  }, { passive: true });
   bowlStage.addEventListener('touchend', function () {
     ensureAudio();
     retryPendingStrike();
@@ -2067,7 +2071,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
       lastPointerRing = performance.now();
       ringBowl();
     }
-  }, { passive: false });
+  }, { passive: true });
 
   // keyboard activation (Enter/Space) produces a click with detail 0
   bowlBtn.addEventListener('click', function (e) {
@@ -2196,17 +2200,49 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
       else setBreathStatus(BREATH_IDLE_TEXT);
     }, BREATH_OUT_MS);
   }
+  var breathPointer = null;
+
+  function clearBreathPointer() {
+    if (!breathPointer) return;
+    try { breathBtn.releasePointerCapture(breathPointer.id); } catch (err) {}
+    breathPointer = null;
+  }
+
   breathBtn.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    e.preventDefault();
+    // No preventDefault here: touch-action: pan-y keeps vertical scrolling
+    // alive; the browser fires pointercancel when a scroll takes over.
+    breathPointer = { id: e.pointerId, startX: e.clientX, startY: e.clientY };
     try { breathBtn.setPointerCapture(e.pointerId); } catch (err) {}
     startInhale();
   });
-  breathBtn.addEventListener('pointerup', function () { endInhale(); });
+  breathBtn.addEventListener('pointermove', function (e) {
+    if (!breathPointer || e.pointerId !== breathPointer.id) return;
+    var dy = e.clientY - breathPointer.startY;
+    var dx = e.clientX - breathPointer.startX;
+    // A vertical flick past the orb is a scroll: end the inhale right away so
+    // the orb never stays stuck on "들이쉬는 중".
+    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+      clearBreathPointer();
+      if (breathState === 'inhale') resetBreath();
+    }
+  });
+  breathBtn.addEventListener('pointerup', function () {
+    clearBreathPointer();
+    endInhale();
+  });
   breathBtn.addEventListener('pointercancel', function () {
+    clearBreathPointer();
     if (breathState === 'inhale') resetBreath();
   });
-  window.addEventListener('pointerup', function () { if (breathState === 'inhale') endInhale(); });
+  window.addEventListener('pointerup', function () {
+    clearBreathPointer();
+    if (breathState === 'inhale') endInhale();
+  });
+  window.addEventListener('pointercancel', function () {
+    clearBreathPointer();
+    if (breathState === 'inhale') resetBreath();
+  });
   breathBtn.addEventListener('keydown', function (e) {
     if (e.key !== ' ' && e.key !== 'Enter') return;
     e.preventDefault();
