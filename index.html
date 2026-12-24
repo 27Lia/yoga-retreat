@@ -1389,15 +1389,6 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     { ratio: 8.42, amp: 0.13, decay: 0.40 }
   ];
 
-  // Hero bowl: lift the 2.7x / 5.1x overtones so an iPhone speaker — whose
-  // small driver barely reproduces 196 Hz — hears the very first tap clearly.
-  var HERO_BOWL_PARTIALS = [
-    { ratio: 1,    amp: 0.34, decay: 1.00 },
-    { ratio: 2.71, amp: 0.60, decay: 0.80 },
-    { ratio: 5.14, amp: 0.36, decay: 0.58 },
-    { ratio: 8.42, amp: 0.15, decay: 0.42 }
-  ];
-
   function playBowl(freq, opts) {
     if (!ensureAudio() || !actx) return null;
     opts = opts || {};
@@ -1405,7 +1396,6 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     var decay = opts.decay || 10.8;
     var gain = opts.gain == null ? 1 : opts.gain;
     var pan = opts.pan || 0;
-    var partials = opts.partials || BOWL_PARTIALS;
 
     var out = actx.createGain();
     out.gain.value = gain;
@@ -1413,7 +1403,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 
     var sources = [];
 
-    partials.forEach(function (p, idx) {
+    BOWL_PARTIALS.forEach(function (p, idx) {
       var base = freq * p.ratio;
       var twinAmp = p.amp / 2;
       var pDecay = decay * p.decay;
@@ -1453,7 +1443,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
       bp.frequency.value = Math.min(4200, freq * 6.2);
       bp.Q.value = 1.1;
       var ng = actx.createGain();
-      ng.gain.setValueAtTime(0.2 * gain, now);
+      ng.gain.setValueAtTime(0.16 * gain, now);
       ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
       nSrc.connect(bp);
       bp.connect(ng);
@@ -1740,7 +1730,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   }
 
   function fireHeroStrike() {
-    var h = playBowl(196, { gain: 1, decay: 10.8, pan: 0, partials: HERO_BOWL_PARTIALS });
+    var h = playBowl(196, { gain: 1, decay: 10.8, pan: 0 });
     heroStrikeAt = performance.now();
     heroPendingStrike = (actx && actx.state !== 'running') ? h : null;
     return h;
