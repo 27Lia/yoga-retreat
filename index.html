@@ -31,16 +31,15 @@
    warm hanji paper + two-ink risograph (slate-teal / terracotta)
    ========================================================= */
 :root {
-  --bg: #111c17;
   --paper: #f4efe6;
-  --ink: #ece9e0;
-  --ink-70: rgba(236, 233, 224, .74);
-  --ink-55: rgba(236, 233, 224, .56);
-  --ink-40: rgba(236, 233, 224, .4);
-  --accent: #cf7a56;
-  --accent-deep: #e8a480;
-  --line: rgba(236, 233, 224, .18);
-  --night: #0b1019;
+  --ink: #1b3d42;
+  --ink-70: rgba(27, 61, 66, .74);
+  --ink-55: rgba(27, 61, 66, .56);
+  --ink-40: rgba(27, 61, 66, .4);
+  --accent: #df825f;
+  --accent-deep: #b95f3f;
+  --line: rgba(27, 61, 66, .16);
+  --night: #142e33;
   --cream: #f4efe6;
   --serif: 'Hahmlet', 'Noto Serif KR', 'Nanum Myeongjo', serif;
   --sans: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
@@ -50,7 +49,7 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
   font-weight: 400;
@@ -101,8 +100,8 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   z-index: 1000;
   width: 46px; height: 46px;
   border-radius: 50%;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  border: 1px solid rgba(27, 61, 66, .2);
+  background: rgba(244, 239, 230, .84);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: var(--ink);
@@ -769,7 +768,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 
 .lantern-sky {
   position: relative;
-  height: 272px;
+  height: 250px;
   margin: 10px -10px 0;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 100%);
@@ -862,171 +861,6 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 /* =========================================================
    reduced motion & small tweaks
    ========================================================= */
-
-/* =========================================================
-   v8 — DEEP FOREST INTERACTIVE EDITION
-   ========================================================= */
-html { background: var(--bg); }
-main { position: relative; z-index: 1; }
-.grain { mix-blend-mode: soft-light; opacity: .055; }
-.progress-line {
-  position: fixed; top: 0; left: 0; z-index: 1200;
-  height: 1.5px; width: 100%;
-  transform-origin: 0 50%; transform: scaleX(var(--p, 0));
-  background: linear-gradient(90deg, rgba(232,164,128,.18), var(--accent-deep) 55%, #f3e3c8);
-  opacity: .82; pointer-events: none;
-  will-change: transform;
-}
-
-/* hero — dawn forest layers */
-.hero { background: #111c17; color: #ece9e0; isolation: isolate; }
-.hero-forest { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.forest-img {
-  position: absolute; left: -8%; top: -6%; width: 116%; height: 112%;
-  object-fit: cover; object-position: 50% 38%;
-  will-change: transform;
-  filter: saturate(.86) contrast(1.02);
-}
-.forest-mist {
-  position: absolute; left: -12%; right: -12%; top: 0; height: 70%;
-  background:
-    radial-gradient(60% 46% at 32% 44%, rgba(214, 224, 208, .16), rgba(214,224,208,0) 70%),
-    radial-gradient(55% 42% at 72% 32%, rgba(214, 224, 208, .12), rgba(214,224,208,0) 72%);
-  filter: blur(6px);
-  animation: mistDrift 22s ease-in-out infinite alternate;
-  will-change: transform;
-}
-@keyframes mistDrift { 0% { transform: translate3d(-2%, 0, 0); } 100% { transform: translate3d(3%, 1.5%, 0); } }
-.hero::before {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(12, 20, 16, .78) 0%, rgba(12,20,16,.34) 30%, rgba(12,20,16,.08) 52%, rgba(17,28,23,0) 64%);
-}
-.hero::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; z-index: 1; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(17,28,23,0) 0%, rgba(17,28,23,.72) 52%, #111c17 92%);
-}
-.hero-copy, .bowl-stage, .hero-foot, .scroll-cue { position: relative; z-index: 3; }
-.hero-title { color: #f0ede4; text-shadow: 0 2px 26px rgba(8, 14, 11, .55); }
-.hero-sub { color: rgba(236, 233, 224, .82); }
-.hero-date { color: #e8a480; }
-.hero .bowl-hint { color: rgba(236, 233, 224, .84); }
-.hero .dots i { border-color: rgba(236,233,224,.4); }
-.hero .dots i.is-on { background: #e8a480; border-color: #e8a480; box-shadow: 0 0 10px rgba(232,164,128,.45); }
-.hero .scroll-cue { color: rgba(236,233,224,.55); }
-.hero .scroll-cue span { background: linear-gradient(to bottom, rgba(236,233,224,0), rgba(236,233,224,.62)); }
-.hero-glow { background: radial-gradient(58% 44% at 50% 54%, rgba(240, 170, 120, .26) 0%, rgba(244, 196, 150, .12) 42%, rgba(17, 28, 23, 0) 72%); }
-
-.bowl-btn { z-index: 2; }
-.bowl-art { filter: invert(.92) sepia(.42) saturate(.62) hue-rotate(-14deg) brightness(1.03); }
-.rim-light { mix-blend-mode: normal; }
-.rim-arc.soft { stroke: #e8a480; stroke-opacity: .20; }
-.rim-arc.ink { stroke: #f6e2c0; stroke-opacity: .74; }
-.bowl-canvas {
-  position: absolute; left: 50%; top: 50%;
-  width: 150%; height: 150%;
-  transform: translate(-50%, -50%);
-  z-index: 1; pointer-events: none;
-  will-change: transform;
-}
-.ripple-field { display: none; }
-
-/* morning clearing */
-.sec-title, .info-row dd, .letter-quote, .q-text, .check-text, .gift-title, .gift-list li { color: var(--ink); }
-.breath-status { color: var(--ink); }
-.check-box { border-color: var(--ink-55); }
-.q-num { border-color: var(--line); }
-.breath-guide { border-color: var(--line); }
-
-/* full-viewport breath ambient */
-.breath-ambient {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  opacity: 0; transform: scale(.72);
-  background:
-    radial-gradient(64% 52% at 50% 52%, rgba(201, 107, 73, .24) 0%, rgba(201, 107, 73, .09) 42%, rgba(242, 239, 232, 0) 72%),
-    radial-gradient(120% 90% at 50% 50%, rgba(24, 36, 30, .10) 0%, rgba(242, 239, 232, 0) 70%);
-  transition: opacity 1.6s ease, transform 6s cubic-bezier(.37, 0, .36, 1);
-  will-change: transform, opacity;
-}
-.breath-ambient.is-inhale {
-  opacity: 1; transform: scale(1.24);
-  transition: opacity 4s cubic-bezier(.37, 0, .36, 1), transform 4s cubic-bezier(.37, 0, .36, 1);
-}
-.breath-ambient.is-exhale {
-  opacity: .42; transform: scale(.86);
-  transition: opacity 6s cubic-bezier(.37, 0, .36, 1), transform 6s cubic-bezier(.37, 0, .36, 1);
-}
-.breath-ring {
-  position: absolute; left: 50%; top: 50%;
-  width: 232px; height: 232px; margin: -116px 0 0 -116px;
-  border-radius: 50%; border: 1px solid rgba(27, 61, 66, .30);
-  pointer-events: none; opacity: 0; transform: scale(.62);
-  transition: transform 6s cubic-bezier(.37, 0, .36, 1), opacity 2.4s ease;
-  will-change: transform, opacity;
-}
-.breath-ring.r2 { border-color: rgba(185, 95, 63, .34); }
-.breath-ring.r3 { border-color: rgba(27, 61, 66, .18); }
-.breath-stage.is-inhale .breath-ring { opacity: .9; transform: scale(1.02); transition: transform 4s cubic-bezier(.37, 0, .36, 1), opacity 1.8s ease; }
-.breath-stage.is-inhale .breath-ring.r2 { transform: scale(1.46); opacity: .5; }
-.breath-stage.is-inhale .breath-ring.r3 { transform: scale(1.92); opacity: .3; }
-.breath-stage.is-exhale .breath-ring { opacity: 0; transform: scale(.66); transition: transform 6s cubic-bezier(.37, 0, .36, 1), opacity 4.6s ease; }
-.breath-stage.is-exhale .breath-ring.r2 { transform: scale(.9); }
-.breath-stage.is-exhale .breath-ring.r3 { transform: scale(1.12); }
-
-/* dusk: share section on dark */
-#share .sec-num { color: #e8a480; }
-#share .small-bowl-svg [stroke="#1b3d42"] { stroke: #e6e2d6; }
-#share .small-bowl-svg [fill="#f4efe6"] { fill: #16202b; }
-#share .small-bowl:active { background: rgba(232, 164, 128, .10); }
-#share .share-line { color: #e8a480; }
-
-/* v8 lantern: swipe-up preview + tap-to-read */
-.lantern-drag {
-  position: relative; height: 118px; margin: 8px 0 4px;
-  display: flex; align-items: flex-start; justify-content: center; padding-top: 4px;
-  touch-action: none; user-select: none; -webkit-user-select: none;
-}
-.lantern.preview {
-  position: relative; left: auto; bottom: auto;
-  width: 72px; height: 84px; pointer-events: auto; cursor: grab;
-  touch-action: none; will-change: transform;
-  transition: transform .55s cubic-bezier(.2, .8, .25, 1), opacity .3s ease;
-  transform-origin: 50% 90%;
-}
-.lantern.preview.is-dragging { transition: none; cursor: grabbing; }
-.lantern.preview.is-launched {
-  transition: transform .6s cubic-bezier(.3, .1, .4, 1), opacity .6s ease;
-  opacity: 0; transform: translate3d(var(--tx, 0px), -160px, 0) scale(.7) rotate(var(--rot, 0deg));
-}
-.lantern.preview.is-empty .lantern-body { filter: saturate(.5) brightness(.78); }
-.lantern.preview.is-empty .lantern-word { opacity: .6; }
-.drag-hint {
-  position: absolute; left: 0; right: 0; bottom: 0; margin: 0;
-  text-align: center; font-size: 11.5px; letter-spacing: .06em;
-  color: rgba(244, 239, 230, .58); pointer-events: none;
-}
-.drag-hint.is-pulse { animation: hintPulse 2.4s ease-in-out infinite; }
-@keyframes hintPulse { 0%, 100% { opacity: .55; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
-.lantern-body { transition: transform .2s ease, box-shadow .3s ease; }
-.lantern.live {
-  bottom: auto; left: 0; top: 0;
-  pointer-events: auto; cursor: pointer;
-  border: 0; padding: 0; background: transparent;
-  will-change: transform;
-}
-.lantern.live.is-picked .lantern-body { box-shadow: 0 0 22px rgba(255, 214, 170, .85), 0 0 60px rgba(248, 178, 128, .45); }
-.wish-caption {
-  position: absolute; left: 50%; bottom: 14px; z-index: 6;
-  max-width: 84%; margin: 0; padding: 7px 16px 8px;
-  border-radius: 999px;
-  background: rgba(250, 233, 214, .95);
-  color: #1b2b30; font-family: var(--serif); font-size: 13.5px; font-weight: 500;
-  letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  transform: translate(-50%, 10px); opacity: 0;
-  transition: opacity .35s ease, transform .45s cubic-bezier(.2, .8, .25, 1);
-  pointer-events: none; box-shadow: 0 6px 24px rgba(0, 0, 0, .35);
-}
-.wish-caption.is-on { opacity: 1; transform: translate(-50%, 0); }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -1049,7 +883,6 @@ main { position: relative; z-index: 1; }
 <body>
 
 <div class="grain" aria-hidden="true"></div>
-<div class="progress-line" id="progressLine" aria-hidden="true"></div>
 
 <!-- sound toggle -->
 <button class="mute-btn" id="muteBtn" type="button" aria-label="소리 끄기" aria-pressed="false">
@@ -1068,10 +901,6 @@ main { position: relative; z-index: 1; }
 
   <!-- ================= 1. HERO ================= -->
   <section class="hero" id="hero" aria-labelledby="hero-title">
-    <div class="hero-forest" id="heroForest" aria-hidden="true">
-      <img class="forest-img" id="forestImg" src="forest-hero.webp" width="756" height="1344" alt="" draggable="false">
-      <div class="forest-mist" id="forestMist"></div>
-    </div>
     <div class="hero-glow" aria-hidden="true"></div>
 
     <header class="hero-copy">
@@ -1081,7 +910,6 @@ main { position: relative; z-index: 1; }
     </header>
 
     <div class="bowl-stage" id="bowlStage">
-      <canvas class="bowl-canvas" id="bowlCanvas" aria-hidden="true"></canvas>
       <button class="bowl-btn" id="bowlBtn" type="button" aria-label="싱잉볼 울리기 — 톡 치거나 테두리를 문질러 보세요">
         <img class="bowl-art" id="bowlArt" src="hero-bowl.webp" width="668" height="430" alt="" aria-hidden="true" draggable="false">
       </button>
@@ -1154,13 +982,9 @@ main { position: relative; z-index: 1; }
     <blockquote class="letter-quote reveal">“우리는 얼마나 자주 나 자신에게 질문을 던지고 있을까요?”</blockquote>
     <p class="letter-body reveal">수많은 질문의 답을 손안의 작은 화면에서 빠르게 얻는 요즘이지만, 잠시 바깥을 향하던 시선을 거두고 내 안의 목소리에 귀 기울여 보려 합니다.</p>
 
-    <div class="breath-ambient" id="breathAmbient" aria-hidden="true"></div>
     <div class="breath-wrap reveal">
       <p class="breath-status" id="breathStatus">누르고 시작</p>
-      <div class="breath-stage" id="breathStage">
-        <i class="breath-ring r3" aria-hidden="true"></i>
-        <i class="breath-ring r2" aria-hidden="true"></i>
-        <i class="breath-ring r1" aria-hidden="true"></i>
+      <div class="breath-stage">
         <div class="breath-guide" aria-hidden="true"></div>
         <div class="breath-orb" id="breathOrb" aria-hidden="true"></div>
         <button class="breath-btn" id="breathBtn" type="button" aria-label="호흡하기. 누르고 있으면 4초 동안 들이쉬고, 떼면 6초 동안 내쉽니다."></button>
@@ -1377,30 +1201,22 @@ main { position: relative; z-index: 1; }
       <h2 class="sec-title night-title reveal" id="closing-title">새해에 품고 싶은 마음</h2>
       <p class="night-intro reveal">한 단어, 짧은 문구로 적어 주세요. 마음이 담긴 등불 하나가 조용히 떠오릅니다.</p>
 
-      <div class="lantern-sky" id="lanternSky">
-        <span class="lantern ambient" style="left: 12%; bottom: 4%; --drift: 18px; --dur: 26s; --delay: -6s;"><span class="lantern-body"></span></span>
-        <span class="lantern ambient" style="left: 62%; bottom: 2%; --drift: -22px; --dur: 31s; --delay: -18s;"><span class="lantern-body"></span></span>
-        <span class="lantern ambient" style="left: 84%; bottom: 6%; --drift: 14px; --dur: 23s; --delay: -11s;"><span class="lantern-body"></span></span>
-        <span class="lantern ambient" style="left: 36%; bottom: 0%; --drift: -12px; --dur: 34s; --delay: -25s;"><span class="lantern-body"></span></span>
-        <p class="wish-caption" id="wishCaption" role="status" aria-live="polite"></p>
-      </div>
-
-      <div class="lantern-drag reveal" id="lanternDrag">
-        <div class="lantern preview is-empty" id="previewLantern" role="button" tabindex="0" aria-label="새해 마음 등불 — 위로 쓸어 올려 하늘로 띄우기">
-          <span class="lantern-body"><span class="lantern-word" id="previewWord">새해 마음</span></span>
-        </div>
-        <p class="drag-hint is-pulse" id="dragHint">등불을 위로 쓸어 올려 보세요</p>
-      </div>
-
       <form class="wish-form reveal" id="wishForm" novalidate>
         <label class="sr-only" for="wishInput">새해에 품고 싶은 마음</label>
         <input class="wish-input" id="wishInput" name="wish" type="text" maxlength="16" placeholder="한 단어로 적어 보세요" autocomplete="off" enterkeyhint="done">
-        <button class="wish-btn" type="submit">하늘로 띄우기</button>
+        <button class="wish-btn" type="submit">등불 띄우기</button>
       </form>
       <p class="wish-note reveal">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.4" rx="1.4"/><path d="M5.4 7V5.3a2.6 2.6 0 0 1 5.2 0V7"/></svg>
         <span>작성한 단어는 저장되거나 전송되지 않습니다</span>
       </p>
+
+      <div class="lantern-sky" id="lanternSky" aria-hidden="true">
+        <span class="lantern ambient" style="left: 12%; bottom: 4%; --drift: 18px; --dur: 26s; --delay: -6s;"><span class="lantern-body"></span></span>
+        <span class="lantern ambient" style="left: 62%; bottom: 2%; --drift: -22px; --dur: 31s; --delay: -18s;"><span class="lantern-body"></span></span>
+        <span class="lantern ambient" style="left: 84%; bottom: 6%; --drift: 14px; --dur: 23s; --delay: -11s;"><span class="lantern-body"></span></span>
+        <span class="lantern ambient" style="left: 36%; bottom: 0%; --drift: -12px; --dur: 34s; --delay: -25s;"><span class="lantern-body"></span></span>
+      </div>
 
       <div class="closing reveal">
         <p class="closing-quote">우리의 만남이 서로에게<br>따뜻한 새해의 선물이 되기를.</p>
@@ -1460,7 +1276,6 @@ main { position: relative; z-index: 1; }
      --------------------------------------------------------- */
   var AudioCtx = window.AudioContext || window.webkitAudioContext;
   var actx = null;
-  var analyser = null;
   var masterGain = null;
   var dryBus = null;
   var reverbIn = null;
@@ -1517,16 +1332,7 @@ main { position: relative; z-index: 1; }
       reverbIn.connect(wetBus);
       wetBus.connect(comp);
       comp.connect(masterGain);
-      try {
-        analyser = actx.createAnalyser();
-        analyser.fftSize = 256;
-        analyser.smoothingTimeConstant = 0.82;
-        masterGain.connect(analyser);
-        analyser.connect(actx.destination);
-      } catch (err) {
-        analyser = null;
-        masterGain.connect(actx.destination);
-      }
+      masterGain.connect(actx.destination);
 
       actx.onstatechange = function () {
         if (actx && actx.state === 'running' && heroPendingStrike) {
@@ -1886,7 +1692,12 @@ main { position: relative; z-index: 1; }
   var RIM = { cx: 312, cy: 152, rx: 262, ry: 49 };
 
   function spawnRipple(delay, scale, warm) {
-    pushCanvasRing((delay || 0), (scale || 1.8), warm);
+    var el = document.createElement('span');
+    el.className = 'ripple' + (warm ? ' warm' : '');
+    el.style.animationDelay = (delay || 0) + 'ms';
+    el.style.setProperty('--s', String(scale || 2.2));
+    rippleField.appendChild(el);
+    window.setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2700 + (delay || 0));
   }
 
   function rimPoint(th) {
@@ -1982,7 +1793,6 @@ main { position: relative; z-index: 1; }
       rubLevel += (target - rubLevel) * k;
       updateRub(rubLevel);
       setRimHighlight(rimTheta, rubLevel);
-      kickCanvas();
       rubRaf = requestAnimationFrame(tick);
     }
     rubRaf = requestAnimationFrame(tick);
@@ -2112,8 +1922,6 @@ main { position: relative; z-index: 1; }
   var breathStatus = document.getElementById('breathStatus');
   var breathCountEl = document.getElementById('breathCount');
   var breathOrb = document.getElementById('breathOrb');
-  var breathAmbient = document.getElementById('breathAmbient');
-  var breathStageEl = document.getElementById('breathStage');
   var questions = Array.prototype.slice.call(document.querySelectorAll('.question'));
 
   var BREATH_IN_MS = 4000;
@@ -2174,8 +1982,6 @@ main { position: relative; z-index: 1; }
     breathFull = false;
     breathOrb.classList.remove('is-exhale');
     breathOrb.classList.add('is-inhale');
-    if (breathStageEl) { breathStageEl.classList.remove('is-exhale'); breathStageEl.classList.add('is-inhale'); }
-    if (breathAmbient) { breathAmbient.classList.remove('is-exhale'); breathAmbient.classList.add('is-inhale'); }
     setBreathStatus('들이쉬는 중 · 4');
     startBreathTicker();
   }
@@ -2185,8 +1991,6 @@ main { position: relative; z-index: 1; }
     window.clearTimeout(exhaleTimer);
     breathState = 'idle';
     breathOrb.classList.remove('is-inhale', 'is-exhale');
-    if (breathStageEl) breathStageEl.classList.remove('is-inhale', 'is-exhale');
-    if (breathAmbient) breathAmbient.classList.remove('is-inhale', 'is-exhale');
     setBreathStatus(BREATH_IDLE_TEXT);
   }
 
@@ -2201,8 +2005,6 @@ main { position: relative; z-index: 1; }
     breathState = 'exhale';
     breathOrb.classList.remove('is-inhale');
     breathOrb.classList.add('is-exhale');
-    if (breathStageEl) { breathStageEl.classList.remove('is-inhale'); breathStageEl.classList.add('is-exhale'); }
-    if (breathAmbient) { breathAmbient.classList.remove('is-inhale'); breathAmbient.classList.add('is-exhale'); }
     setBreathStatus('내쉬는 중 · 6');
     startBreathTicker();
     window.clearTimeout(exhaleTimer);
@@ -2211,8 +2013,6 @@ main { position: relative; z-index: 1; }
       stopBreathTicker();
       breathState = 'idle';
       breathOrb.classList.remove('is-exhale');
-      if (breathStageEl) breathStageEl.classList.remove('is-exhale');
-      if (breathAmbient) breathAmbient.classList.remove('is-exhale');
       if (breathCount < 3) {
         breathCount += 1;
         breathCountEl.textContent = '호흡 ' + breathCount + ' / 3';
@@ -2381,416 +2181,74 @@ main { position: relative; z-index: 1; }
   });
 
   /* ---------------------------------------------------------
-     v8 — Swipe-up lantern launch (physics) + tap-to-read wishes
-     Local visual animation only (no storage, no network)
+     Lantern wish — local visual animation only (no storage, no network)
      --------------------------------------------------------- */
   var wishForm = document.getElementById('wishForm');
   var wishInput = document.getElementById('wishInput');
   var lanternSky = document.getElementById('lanternSky');
-  var previewLantern = document.getElementById('previewLantern');
-  var previewWord = document.getElementById('previewWord');
-  var dragHint = document.getElementById('dragHint');
-  var wishCaption = document.getElementById('wishCaption');
-  var liveLanterns = [];
-  var lanternSerial = 0;
-  var captionTimer = 0;
-  var skyW = 320, skyH = 272;
-  var skyRaf = 0, skyLast = 0;
+  var launchIndex = 0;
 
-  function measureSky() {
-    if (!lanternSky) return;
-    skyW = lanternSky.offsetWidth || 320;
-    skyH = lanternSky.offsetHeight || 272;
-  }
+  function launchLantern(word) {
+    var existing = lanternSky.querySelectorAll('.lantern.launched');
+    if (existing.length >= 6) {
+      existing[0].parentNode.removeChild(existing[0]);
+    }
+    var l = document.createElement('span');
+    l.className = 'lantern launched';
 
-  function lanternMarkup(word) {
-    var l = document.createElement('button');
-    l.type = 'button';
-    l.className = 'lantern live';
-    l.setAttribute('aria-label', '등불 — ' + word + ' (눌러서 문구 보기)');
     var body = document.createElement('span');
     body.className = 'lantern-body';
-    var w = document.createElement('span');
-    w.className = 'lantern-word';
-    w.textContent = word.length > 14 ? word.slice(0, 14) + '…' : word;
-    body.appendChild(w);
+    var wordEl = document.createElement('span');
+    wordEl.className = 'lantern-word';
+    wordEl.textContent = word.length > 14 ? word.slice(0, 14) + '…' : word;
+    body.appendChild(wordEl);
     l.appendChild(body);
-    l.dataset.wish = word;
-    return l;
-  }
 
-  function showCaption(word) {
-    if (!wishCaption) return;
-    wishCaption.textContent = word;
-    wishCaption.classList.add('is-on');
-    window.clearTimeout(captionTimer);
-    captionTimer = window.setTimeout(function () { wishCaption.classList.remove('is-on'); }, 2800);
-  }
+    var lane = launchIndex % 3;
+    var baseX = [22, 50, 76][lane] + (Math.random() * 8 - 4);
+    var drift = (Math.random() * 2 - 1) * 34;
+    var dur = 9.5 + Math.random() * 1.8;
+    launchIndex += 1;
 
-  function pickLantern(item) {
-    liveLanterns.forEach(function (o) { o.el.classList.toggle('is-picked', o === item); });
-    showCaption(item.word);
-    playChime(784, { gain: 0.05, decay: 1.1 });
-  }
+    l.style.left = Math.max(6, Math.min(78, baseX)) + '%';
+    l.style.setProperty('--drift', drift.toFixed(0) + 'px');
+    l.style.setProperty('--dur', dur.toFixed(2) + 's');
+    lanternSky.appendChild(l);
 
-  function launchLantern(word, startFracX, vyBoost) {
-    if (!lanternSky || !word) return null;
-    measureSky();
-    if (liveLanterns.length >= 7) {
-      var old = liveLanterns.shift();
-      if (old.el.parentNode) old.el.parentNode.removeChild(old.el);
-    }
-    var el = lanternMarkup(word);
-    lanternSky.appendChild(el);
-    var fx = startFracX == null ? 0.5 : Math.max(0.12, Math.min(0.88, startFracX));
-    var item = {
-      id: ++lanternSerial,
-      el: el,
-      word: word,
-      x: fx * skyW - 32,
-      y: 6,
-      vx: (Math.random() * 2 - 1) * 16,
-      vy: vyBoost == null ? 128 : vyBoost,
-      baseX: fx * skyW - 32,
-      phase: Math.random() * 6.28,
-      age: 0,
-      targetY: skyH * (0.18 + Math.random() * 0.26),
-      state: 'rising'
-    };
-    liveLanterns.push(item);
-    el.addEventListener('click', function (ev) { ev.stopPropagation(); pickLantern(item); });
-    var lane = lanternSerial % 3;
     playBowl(330, { gain: 0.34, decay: 7.2, pan: (lane - 1) * 0.28 });
-    el.style.transform = 'translate3d(' + item.x.toFixed(1) + 'px,' + (skyH - item.y - 74).toFixed(1) + 'px,0)';
-    kickSky();
-    return item;
+
+    window.setTimeout(function () {
+      if (l.parentNode) l.parentNode.removeChild(l);
+    }, (dur + 1.2) * 1000);
   }
 
-  function kickSky() {
-    if (skyRaf) return;
-    skyLast = performance.now();
-    skyRaf = requestAnimationFrame(skyTick);
-  }
-  function skyTick(now) {
-    var dt = Math.min(0.05, Math.max(0.001, (now - skyLast) / 1000));
-    skyLast = now;
-    measureSky();
-    for (var i = 0; i < liveLanterns.length; i++) {
-      var it = liveLanterns[i];
-      it.age += dt;
-      if (it.state === 'rising') {
-        it.y += it.vy * dt;
-        it.vy *= Math.pow(0.55, dt);
-        it.x += it.vx * dt;
-        it.vx *= Math.pow(0.4, dt);
-        if (it.vy < 8 || it.y >= it.targetY) { it.state = 'drift'; it.vy = 0; }
-      } else {
-        it.y += Math.sin(it.age * 0.55 + it.phase) * 2.2 * dt + 0.9 * dt;
-        if (it.y > skyH - 104) it.y = skyH - 104;
+  if (wishForm) {
+    wishForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      ensureAudio();
+      var word = wishInput.value.replace(/\s+/g, ' ').trim();
+      if (!word) {
+        wishInput.focus();
+        return;
       }
-      var sway = Math.sin(now / 1000 * 0.62 + it.phase) * 9;
-      var driftX = it.state === 'drift' ? Math.sin(it.age * 0.3 + it.phase) * 14 : 0;
-      var tilt = Math.sin(now / 1000 * 0.5 + it.phase) * 2.4 + Math.max(-10, Math.min(10, -it.vx * 0.35));
-      var bx = Math.max(6, Math.min(skyW - 70, it.baseX + sway + driftX));
-      var by = skyH - it.y - 74;
-      it.el.style.transform = 'translate3d(' + bx.toFixed(1) + 'px,' + by.toFixed(1) + 'px,0) rotate(' + tilt.toFixed(2) + 'deg)';
-    }
-    if (liveLanterns.length) skyRaf = requestAnimationFrame(skyTick);
-    else skyRaf = 0;
-  }
-
-  /* preview lantern — live text + swipe-up gesture */
-  function syncPreview() {
-    if (!previewWord || !previewLantern) return;
-    var raw = wishInput ? wishInput.value.replace(/\s+/g, ' ').trim() : '';
-    previewLantern.classList.toggle('is-empty', !raw);
-    previewWord.textContent = raw ? (raw.length > 14 ? raw.slice(0, 14) + '…' : raw) : '새해 마음';
-  }
-  if (wishInput) wishInput.addEventListener('input', syncPreview);
-
-  var drag = null;
-  function dragStart(e) {
-    if (!previewLantern) return;
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    ensureAudio();
-    drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x: 0, y: 0, ly: e.clientY, lt: performance.now(), vy: 0 };
-    previewLantern.classList.add('is-dragging');
-    previewLantern.classList.remove('is-launched');
-    try { previewLantern.setPointerCapture(e.pointerId); } catch (err) {}
-    if (dragHint) dragHint.classList.remove('is-pulse');
-  }
-  function dragMove(e) {
-    if (!drag || e.pointerId !== drag.id) return;
-    var now = performance.now();
-    var dx = e.clientX - drag.sx;
-    var dy = e.clientY - drag.sy;
-    var dt = Math.max(8, now - drag.lt);
-    drag.vy = (e.clientY - drag.ly) / dt;
-    drag.ly = e.clientY; drag.lt = now;
-    if (dy > 0) dy *= 0.28;
-    drag.x = dx * 0.72; drag.y = dy;
-    var rot = Math.max(-16, Math.min(16, dx * 0.22));
-    var lift = Math.max(0, -dy / 120);
-    previewLantern.style.transform = 'translate3d(' + drag.x.toFixed(1) + 'px,' + drag.y.toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + (1 + Math.min(0.16, lift * 0.16)).toFixed(3) + ')';
-    previewLantern.style.opacity = String(Math.max(0.35, 1 - lift * 0.4));
-  }
-  function dragEnd(e) {
-    if (!drag || (e && e.pointerId !== drag.id)) return;
-    var d = drag; drag = null;
-    previewLantern.classList.remove('is-dragging');
-    var word = wishInput ? wishInput.value.replace(/\s+/g, ' ').trim() : '';
-    var swipe = d.y < -56 || d.vy < -0.42;
-    if (swipe) {
-      var launchWord = word || '새해 마음';
-      var r = previewLantern.getBoundingClientRect();
-      var skyR = lanternSky.getBoundingClientRect();
-      var frac = (r.left + r.width / 2 - skyR.left) / (skyR.width || 1);
-      previewLantern.style.transform = '';
-      previewLantern.style.opacity = '';
-      previewLantern.style.setProperty('--tx', (d.x * 0.5).toFixed(0) + 'px');
-      previewLantern.style.setProperty('--rot', Math.max(-12, Math.min(12, d.x * 0.2)).toFixed(1) + 'deg');
-      previewLantern.classList.add('is-launched');
-      (function () { var pl = previewLantern; window.setTimeout(function () { pl.classList.remove('is-launched'); }, 640); })();
-      var boost = Math.min(420, Math.max(140, 140 + Math.abs(d.vy) * 620));
-      launchLantern(launchWord, frac, boost);
-      if (wishInput) { wishInput.value = ''; syncPreview(); wishInput.blur(); }
-    } else {
-      previewLantern.style.transform = '';
-      previewLantern.style.opacity = '';
-    }
-  }
-  function submitWish() {
-    ensureAudio();
-    var word = wishInput ? wishInput.value.replace(/\s+/g, ' ').trim() : '';
-    if (!word) { if (wishInput) wishInput.focus(); return; }
-    launchLantern(word, 0.5, 170);
-    wishInput.value = '';
-    syncPreview();
-    wishInput.blur();
-  }
-  if (previewLantern) {
-    previewLantern.addEventListener('pointerdown', dragStart);
-    previewLantern.addEventListener('pointermove', dragMove);
-    previewLantern.addEventListener('pointerup', dragEnd);
-    previewLantern.addEventListener('pointercancel', dragEnd);
-    previewLantern.addEventListener('lostpointercapture', dragEnd);
-    previewLantern.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); submitWish(); }
+      launchLantern(word);
+      wishInput.value = '';
+      wishInput.blur();
     });
   }
-  if (wishForm) {
-    wishForm.addEventListener('submit', function (e) { e.preventDefault(); submitWish(); });
-  }
-  measureSky();
-  window.addEventListener('resize', measureSky);
-  syncPreview();
-
-  /* mute button theme is driven by the v8 scroll atmosphere engine */
 
   /* ---------------------------------------------------------
-     v8 — Scroll-driven atlas: background / ink interpolation,
-     forest parallax, progress hairline
+     Mute button theme over night section
      --------------------------------------------------------- */
-  var rootEl = document.documentElement;
-  var bowlStageEl = bowlStage;
-  var heroEl = document.getElementById('hero');
-  var forestImg = document.getElementById('forestImg');
-  var forestMist = document.getElementById('forestMist');
-  var heroCopy = heroEl.querySelector('.hero-copy');
-  var heroFoot = heroEl.querySelector('.hero-foot');
-  var progressLine = document.getElementById('progressLine');
-  var shareEl = document.getElementById('share');
-  var C_DAWN = [17, 28, 23], C_PAPER = [242, 239, 232], C_DUSK = [13, 20, 29];
-  var I_DAWN = [236, 233, 224], I_PAPER = [24, 36, 30], I_DUSK = [232, 230, 222];
-  var A_DAWN = [232, 164, 128], A_PAPER = [185, 95, 63], A_DUSK = [232, 164, 128];
-  var B_DAWN = [207, 122, 86], B_PAPER = [201, 107, 73], B_DUSK = [207, 122, 86];
-  var metrics = { heroH: 780, shareTop: 4000, vh: 780, docH: 5000 };
-  function measureDoc() {
-    metrics.vh = window.innerHeight || 1;
-    metrics.heroH = heroEl.offsetHeight || 780;
-    metrics.shareTop = shareEl.getBoundingClientRect().top + window.pageYOffset;
-    metrics.docH = Math.max(1, document.documentElement.scrollHeight - metrics.vh);
+  var night = document.getElementById('closing');
+  function syncMuteTheme() {
+    if (!night) return;
+    var r = night.getBoundingClientRect();
+    muteBtn.classList.toggle('on-night', r.top < 44 && r.bottom > 44);
   }
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function mixC(a, b, t) { return [Math.round(lerp(a[0], b[0], t)), Math.round(lerp(a[1], b[1], t)), Math.round(lerp(a[2], b[2], t))]; }
-  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
-  var lastScrollY = -1;
-  function applyScroll(force) {
-    var y = window.pageYOffset || window.scrollY || 0;
-    if (!force && Math.abs(y - lastScrollY) < 0.25) return;
-    lastScrollY = y;
-    var heroH = metrics.heroH, shareTop = metrics.shareTop, vh = metrics.vh;
-    var bg, ink, acc, accD;
-    var t1s = heroH * 0.42, t1e = heroH * 0.94;
-    var t2s = shareTop - vh * 0.46, t2e = shareTop - vh * 0.10;
-    if (y <= t1s) { bg = C_DAWN; ink = I_DAWN; acc = B_DAWN; accD = A_DAWN; }
-    else if (y < t1e) {
-      var t = (y - t1s) / (t1e - t1s); t = t * t * (3 - 2 * t);
-      bg = mixC(C_DAWN, C_PAPER, t); ink = mixC(I_DAWN, I_PAPER, t);
-      acc = mixC(B_DAWN, B_PAPER, t); accD = mixC(A_DAWN, A_PAPER, t);
-    } else if (y <= t2s) { bg = C_PAPER; ink = I_PAPER; acc = B_PAPER; accD = A_PAPER; }
-    else if (y < t2e) {
-      var u = (y - t2s) / (t2e - t2s); u = u * u * (3 - 2 * u);
-      bg = mixC(C_PAPER, C_DUSK, u); ink = mixC(I_PAPER, I_DUSK, u);
-      acc = mixC(B_PAPER, B_DUSK, u); accD = mixC(A_PAPER, A_DUSK, u);
-    } else { bg = C_DUSK; ink = I_DUSK; acc = B_DUSK; accD = A_DUSK; }
-    var st = rootEl.style;
-    st.setProperty('--bg', rgba(bg, 1));
-    st.setProperty('--ink', rgba(ink, 1));
-    st.setProperty('--ink-70', rgba(ink, 0.74));
-    st.setProperty('--ink-55', rgba(ink, 0.56));
-    st.setProperty('--ink-40', rgba(ink, 0.4));
-    st.setProperty('--line', rgba(ink, 0.17));
-    st.setProperty('--accent', rgba(acc, 1));
-    st.setProperty('--accent-deep', rgba(accD, 1));
-    if (progressLine) progressLine.style.setProperty('--p', String(Math.max(0, Math.min(1, y / metrics.docH))));
-    var hp = Math.max(0, Math.min(1.4, y / heroH));
-    if (forestImg) forestImg.style.transform = 'translate3d(0,' + (hp * heroH * 0.26).toFixed(1) + 'px,0) scale(' + (1.04 + hp * 0.06).toFixed(3) + ')';
-    if (forestMist) forestMist.style.transform = 'translate3d(0,' + (hp * heroH * 0.15).toFixed(1) + 'px,0)';
-    if (heroCopy) { heroCopy.style.transform = 'translate3d(0,' + (hp * 90).toFixed(1) + 'px,0)'; heroCopy.style.opacity = String(Math.max(0, 1 - hp * 0.95)); }
-    if (heroFoot) heroFoot.style.opacity = String(Math.max(0, 1 - hp * 1.4));
-    if (bowlStageEl) bowlStageEl.style.transform = 'translate3d(0,' + (hp * -26).toFixed(1) + 'px,0)';
-    var dark = (bg[0] + bg[1] + bg[2]) < 320;
-    if (muteBtn) muteBtn.classList.toggle('on-night', dark);
-  }
-  var scrollQueued = false;
-  function onScrollQueued() {
-    if (scrollQueued) return;
-    scrollQueued = true;
-    requestAnimationFrame(function () { scrollQueued = false; applyScroll(false); });
-  }
-  window.addEventListener('scroll', onScrollQueued, { passive: true });
-  window.addEventListener('resize', function () { measureDoc(); applyScroll(true); resizeCanvas(); });
-
-  /* ---------------------------------------------------------
-     v8 — Audio-reactive singing bowl ripple canvas
-     (Web Audio AnalyserNode → RMS + spectral band → rings + mist)
-     --------------------------------------------------------- */
-  var bowlCanvas = document.getElementById('bowlCanvas');
-  var c2d = bowlCanvas ? bowlCanvas.getContext('2d') : null;
-  var cw = 0, ch = 0, cdpr = 1;
-  var canvasCenter = { x: 0, y: 0, base: 100 };
-  var tdBuf = null, fdBuf = null;
-  var smoothEnergy = 0;
-  var canvasRings = [];
-  var mistParticles = seedMist(26);
-  var ringEmitTimer = 0;
-  var canvasActive = false;
-  var canvasFrames = 0;
-  var lastCanvasT = 0;
-
-  function seedMist(n) {
-    var arr = [];
-    for (var i = 0; i < n; i++) {
-      arr.push({ a: Math.random() * Math.PI * 2, r: 0.55 + Math.random() * 0.9, s: 0.25 + Math.random() * 0.55, sz: 0.6 + Math.random() * 1.3, tw: Math.random() * 6.28, gold: Math.random() < 0.35 });
-    }
-    return arr;
-  }
-  function resizeCanvas() {
-    if (!bowlCanvas || !bowlStageEl) return;
-    var w = bowlStageEl.offsetWidth || 320;
-    var h = bowlStageEl.offsetHeight || 200;
-    cw = Math.round(w * 1.5); ch = Math.round(h * 1.5);
-    cdpr = Math.min(2, window.devicePixelRatio || 1);
-    bowlCanvas.width = Math.round(cw * cdpr); bowlCanvas.height = Math.round(ch * cdpr);
-    bowlCanvas.style.width = cw + 'px';
-    bowlCanvas.style.height = ch + 'px';
-    var k = w / 668;
-    var rimX = (312 - 334) * k;
-    var rimY = (152 - 215) * (h / 430);
-    canvasCenter.x = cw / 2 + rimX * 1.5;
-    canvasCenter.y = ch / 2 + rimY * 1.5;
-    canvasCenter.base = 262 * k * 1.5;
-  }
-  function pushCanvasRing(delay, scale, warm) {
-    canvasRings.push({ born: performance.now() + (delay || 0), dur: 2200, scale: scale || 1.8, warm: !!warm, strength: 1 });
-    kickCanvas();
-  }
-  function sampleEnergy() {
-    if (!analyser || !actx || actx.state !== 'running') return 0;
-    if (!tdBuf) { tdBuf = new Uint8Array(analyser.fftSize); fdBuf = new Uint8Array(analyser.frequencyBinCount); }
-    analyser.getByteTimeDomainData(tdBuf);
-    var sum = 0;
-    for (var i = 0; i < tdBuf.length; i++) { var v = (tdBuf[i] - 128) / 128; sum += v * v; }
-    var rms = Math.sqrt(sum / tdBuf.length);
-    analyser.getByteFrequencyData(fdBuf);
-    var band = 0, n = Math.min(fdBuf.length - 1, 24);
-    for (var j = 1; j <= n; j++) band += fdBuf[j];
-    band = band / (n * 255);
-    return Math.min(1.6, rms * 3.2 + band * 1.9);
-  }
-  function kickCanvas() {
-    if (canvasActive || !c2d) return;
-    canvasActive = true;
-    lastCanvasT = performance.now();
-    requestAnimationFrame(drawCanvas);
-  }
-  function drawCanvas(now) {
-    if (!c2d || !bowlCanvas) { canvasActive = false; return; }
-    var dt = Math.min(0.05, Math.max(0.001, (now - lastCanvasT) / 1000));
-    lastCanvasT = now;
-    var raw = sampleEnergy();
-    var k = raw > smoothEnergy ? Math.min(1, dt / 0.05) * 0.55 : Math.min(1, dt / 0.12) * 0.3;
-    smoothEnergy += (raw - smoothEnergy) * k;
-    if (raw > 0.16 && now - ringEmitTimer > Math.max(140, 420 - raw * 220)) {
-      ringEmitTimer = now;
-      canvasRings.push({ born: now, dur: 2400, scale: 1.4 + raw * 1.3, warm: (canvasFrames % 3) === 0, strength: Math.min(1, raw) });
-    }
-    c2d.setTransform(cdpr, 0, 0, cdpr, 0, 0);
-    c2d.clearRect(0, 0, cw, ch);
-    canvasFrames += 1;
-    var cx = canvasCenter.x, cy = canvasCenter.y, base = canvasCenter.base;
-    var e = smoothEnergy;
-    for (var s = 0; s < 3; s++) {
-      var rr = base * (1.04 + s * 0.2) + e * (26 + s * 22);
-      var alpha = (0.07 + e * 0.34) / (1 + s * 0.85);
-      c2d.beginPath();
-      c2d.ellipse(cx, cy, rr, rr * 0.3, 0, 0, Math.PI * 2);
-      c2d.strokeStyle = s === 1 ? 'rgba(216, 174, 118,' + alpha.toFixed(3) + ')' : 'rgba(236, 233, 224,' + alpha.toFixed(3) + ')';
-      c2d.lineWidth = 1 + e * 0.8;
-      c2d.stroke();
-    }
-    for (var i = canvasRings.length - 1; i >= 0; i--) {
-      var rg = canvasRings[i];
-      if (now < rg.born) continue;
-      var p = (now - rg.born) / rg.dur;
-      if (p >= 1) { canvasRings.splice(i, 1); continue; }
-      var ease = 1 - Math.pow(1 - p, 2.6);
-      var radius = base * (0.86 + ease * rg.scale);
-      var a = Math.pow(1 - p, 1.6) * 0.62 * (rg.strength || 1);
-      c2d.beginPath();
-      c2d.ellipse(cx, cy, radius, radius * 0.3, 0, 0, Math.PI * 2);
-      c2d.strokeStyle = (rg.warm ? 'rgba(226, 176, 120,' : 'rgba(240, 236, 224,') + a.toFixed(3) + ')';
-      c2d.lineWidth = 0.9 + (1 - p) * 1.3;
-      c2d.stroke();
-    }
-    for (var m = 0; m < mistParticles.length; m++) {
-      var pt = mistParticles[m];
-      pt.r += dt * pt.s * (0.08 + e * 0.9);
-      pt.tw += dt * 1.7;
-      if (pt.r > 2.1) { pt.r = 0.42 + Math.random() * 0.2; pt.a = Math.random() * Math.PI * 2; }
-      var pr = base * pt.r;
-      var px = cx + Math.cos(pt.a) * pr * 1.12;
-      var py = cy + Math.sin(pt.a) * pr * 0.32 - e * 6 * pt.s;
-      var pa = (0.05 + 0.5 * e) * (0.6 + 0.4 * Math.sin(pt.tw)) * (1 - Math.max(0, pt.r - 1.6) / 0.5);
-      if (pa <= 0.01) continue;
-      c2d.beginPath();
-      c2d.arc(px, py, pt.sz, 0, Math.PI * 2);
-      c2d.fillStyle = pt.gold ? 'rgba(224, 186, 132,' + pa.toFixed(3) + ')' : 'rgba(240, 236, 224,' + pa.toFixed(3) + ')';
-      c2d.fill();
-    }
-    if (e > 0.012 || canvasRings.length > 0 || raw > 0.02) {
-      requestAnimationFrame(drawCanvas);
-    } else {
-      canvasActive = false;
-      smoothEnergy = 0;
-    }
-  }
-
-  measureDoc();
-  resizeCanvas();
-  applyScroll(true);
-  kickCanvas();
+  window.addEventListener('scroll', syncMuteTheme, { passive: true });
+  window.addEventListener('resize', syncMuteTheme);
+  syncMuteTheme();
 
   /* small debug hook for verification */
   window.__yoga = {
@@ -2798,7 +2256,7 @@ main { position: relative; z-index: 1; }
     ringCount: function () { return ringCount; },
     breathCount: function () { return breathCount; },
     breathState: function () { return breathState; },
-    launchCount: function () { return lanternSerial; },
+    launchCount: function () { return launchIndex; },
     muted: function () { return muted; },
     rubActive: function () { return !!rub; },
     rubSpeed: function () { return rub ? rub.speed : 0; },
@@ -2807,21 +2265,7 @@ main { position: relative; z-index: 1; }
     rubRing: function () { return rub ? rub.layers[1].gain.gain.value : 0; },
     rubNoise: function () { return rub ? rub.noiseGain.gain.value : 0; },
     heroPending: function () { return !!heroPendingStrike; },
-    rimOpacity: function () { return rimLight ? parseFloat(rimLight.style.opacity || '0') : 0; },
-    canvasFrames: function () { return canvasFrames; },
-    audioEnergy: function () { return smoothEnergy; },
-    canvasRings: function () { return canvasRings.length; },
-    sampleEnergy: function () { return sampleEnergy(); },
-    pushRing: function () { pushCanvasRing(0, 2, false); return true; },
-    breathAmbientClass: function () { return breathAmbient ? breathAmbient.className : ''; },
-    breathStageClass: function () { return breathStageEl ? breathStageEl.className : ''; },
-    lanternCount: function () { return liveLanterns.length; },
-    lanternSerial: function () { return lanternSerial; },
-    caption: function () { return wishCaption ? wishCaption.textContent : ''; },
-    captionOn: function () { return wishCaption ? wishCaption.classList.contains('is-on') : false; },
-    pickLantern: function (i) { if (liveLanterns[i]) pickLantern(liveLanterns[i]); return true; },
-    previewText: function () { return previewWord ? previewWord.textContent : ''; },
-    themeBg: function () { return rootEl.style.getPropertyValue('--bg'); }
+    rimOpacity: function () { return rimLight ? parseFloat(rimLight.style.opacity || '0') : 0; }
   };
 })();
 </script>
