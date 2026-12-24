@@ -339,6 +339,11 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   font-variant-numeric: tabular-nums;
   word-break: keep-all;
 }
+.info-date {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 4px 6px;
+}
+.info-date > .info-date-text { min-width: 0; }
 .info-note {
   display: block;
   margin-top: 3px;
@@ -348,7 +353,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 }
 .dday {
   display: inline-flex; align-items: center;
-  margin-left: 6px;
+  margin-left: 0;
   padding: 1px 8px 2px;
   border: 1px solid rgba(223, 130, 95, .55);
   border-radius: 999px;
@@ -935,7 +940,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     <dl class="info-table reveal">
       <div class="info-row">
         <dt>날짜</dt>
-        <dd><span class="nowrap">2027년 1월 9일(토)</span> ~ <span class="nowrap">10일(일)</span> <span class="dday" id="dday">D-17</span></dd>
+        <dd class="info-date"><span class="info-date-text"><span class="nowrap">2027년 1월 9일(토)</span> ~ <span class="nowrap">10일(일)</span></span><span class="dday" id="dday">D-17</span></dd>
       </div>
       <div class="info-row">
         <dt>장소</dt>
