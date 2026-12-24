@@ -284,18 +284,6 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   margin-top: 15px;
   display: flex; flex-direction: column; align-items: center; gap: 9px;
 }
-.dots { display: flex; gap: 9px; }
-.dots i {
-  width: 6px; height: 6px; border-radius: 50%;
-  border: 1px solid rgba(27, 61, 66, .3);
-  background: transparent;
-  transition: background .5s ease, border-color .5s ease, box-shadow .5s ease;
-}
-.dots i.is-on {
-  background: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(223, 130, 95, .16);
-}
 .bowl-hint {
   margin: 0;
   font-size: 13.5px; line-height: 1.55; letter-spacing: .025em;
@@ -992,7 +980,6 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     </div>
 
     <div class="hero-foot">
-      <div class="dots" id="bowlDots" aria-hidden="true"><i></i><i></i><i></i></div>
       <p class="bowl-hint" id="bowlHint">톡 치거나, 테두리를 빙글빙글 문질러 보세요</p>
     </div>
 
@@ -1843,7 +1830,6 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   var rimLight = document.getElementById('rimLight');
   var rimArcSoft = document.getElementById('rimArcSoft');
   var rimArcInk = document.getElementById('rimArcInk');
-  var dots = Array.prototype.slice.call(document.querySelectorAll('#bowlDots i'));
   var ringCount = 0;
   var lastPointerRing = 0;
   var pointer = null;
@@ -1915,7 +1901,6 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 
     if (ringCount < 3) {
       ringCount += 1;
-      dots.forEach(function (d, i) { d.classList.toggle('is-on', i < ringCount); });
       if (ringCount === 3) hero.classList.add('is-warm');
     }
   }
