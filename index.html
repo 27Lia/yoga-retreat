@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>요가얘기 파티 · 2027년 1월 9일(토)~10일(일) 청평자연휴양림</title>
+<title>After YOGA Retreat · 2027년 1월 9일(토)~10일(일) 청평자연휴양림</title>
 <meta name="description" content="2027년 1월 9일(토)~10일(일), 청평자연휴양림에서 열리는 1박 2일 요가 리트릿에 초대합니다.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="요가얘기 파티">
-<meta property="og:title" content="요가얘기 파티 · 2027년 1월 9일(토)~10일(일) 청평자연휴양림">
+<meta property="og:site_name" content="After YOGA Retreat">
+<meta property="og:title" content="After YOGA Retreat · 2027년 1월 9일(토)~10일(일) 청평자연휴양림">
 <meta property="og:description" content="2027년 1월 9일(토)~10일(일), 청평자연휴양림에서 열리는 새해 1박 2일 요가 리트릿에 초대합니다.">
 <meta property="og:url" content="https://27lia.github.io/yoga-retreat/">
 <meta property="og:image" content="https://27lia.github.io/yoga-retreat/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="요가얘기 파티 — 2027년 1월 9일(토)~10일(일) 청평자연휴양림">
+<meta property="og:image:alt" content="After YOGA Retreat — 2027년 1월 9일(토)~10일(일) 청평자연휴양림">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="요가얘기 파티 · 2027년 1월 9일(토)~10일(일) 청평자연휴양림">
+<meta name="twitter:title" content="After YOGA Retreat · 2027년 1월 9일(토)~10일(일) 청평자연휴양림">
 <meta name="twitter:description" content="2027년 1월 9일(토)~10일(일), 청평자연휴양림에서 열리는 새해 1박 2일 요가 리트릿에 초대합니다.">
 <meta name="twitter:image" content="https://27lia.github.io/yoga-retreat/og.png">
 <meta name="theme-color" content="#f4efe6">
@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   요가얘기 파티 · 2027 winter retreat invitation (v2)
+   After YOGA Retreat · 2027 winter retreat invitation (v2)
    warm hanji paper + two-ink risograph (slate-teal / terracotta)
    ========================================================= */
 :root {
@@ -362,6 +362,32 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   vertical-align: 1px;
   white-space: nowrap;
 }
+.info-acct {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 4px 8px;
+}
+.info-acct .acct-num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.copy-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-left: 2px;
+  padding: 2px 10px 3px;
+  border: 1px solid rgba(27, 61, 66, .24);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-55);
+  font: inherit; font-size: 11px; font-weight: 500;
+  letter-spacing: .08em; line-height: 1.6;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.copy-btn:hover { background: rgba(27, 61, 66, .05); }
+.copy-btn:active { background: rgba(223, 130, 95, .14); border-color: rgba(223, 130, 95, .5); }
+.copy-btn.is-copied { color: var(--accent-deep); border-color: rgba(223, 130, 95, .55); }
 .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
 .pill {
   display: inline-flex; align-items: center; justify-content: center;
@@ -923,7 +949,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 
     <header class="hero-copy">
       <p class="hero-date">2027. 01. 09 — 10 · 청평자연휴양림</p>
-      <h1 class="hero-title" id="hero-title">요가얘기 파티</h1>
+      <h1 class="hero-title" id="hero-title">After YOGA Retreat</h1>
       <p class="hero-sub">새해, 1박 2일 리트릿에 초대합니다</p>
     </header>
 
@@ -973,6 +999,13 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
         <dd>100,000원<span class="info-note">남은 비용은 모두 기부</span></dd>
       </div>
       <div class="info-row">
+        <dt>참가비 입금</dt>
+        <dd>
+          <span class="info-acct"><span class="acct-num">601501-01-274866</span><button class="copy-btn" id="acctCopy" type="button" data-copy="601501-01-274866" aria-label="계좌번호 601501-01-274866 복사">복사</button></span>
+          <span class="info-note">국민은행 · 박혜빈</span>
+        </dd>
+      </div>
+      <div class="info-row">
         <dt>식사</dt>
         <dd>비건 정화식</dd>
       </div>
@@ -983,7 +1016,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     </dl>
 
     <div class="pill-row reveal">
-      <a class="pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%EC%9A%94%EA%B0%80%EC%96%98%EA%B8%B0%20%ED%8C%8C%ED%8B%B0&amp;dates=20270109/20270111&amp;details=%EC%83%88%ED%95%B4%2C%201%EB%B0%95%202%EC%9D%BC%20%EB%A6%AC%ED%8A%B8%EB%A6%BF%0A2027%EB%85%84%201%EC%9B%94%209%EC%9D%BC(%ED%86%A0)~10%EC%9D%BC(%EC%9D%BC)%20%C2%B7%20%EC%B2%AD%ED%8F%89%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC%0A%EC%B0%B8%EA%B0%80%EB%B9%84%20100%2C000%EC%9B%90%20%C2%B7%20%EC%B4%9D%206%EB%AA%85&amp;location=%EC%B2%AD%ED%8F%89%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC&amp;ctz=Asia/Seoul" target="_blank" rel="noopener">구글 캘린더 추가</a>
+      <a class="pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=After%20YOGA%20Retreat&amp;dates=20270109/20270111&amp;details=%EC%83%88%ED%95%B4%2C%201%EB%B0%95%202%EC%9D%BC%20%EB%A6%AC%ED%8A%B8%EB%A6%BF%0A2027%EB%85%84%201%EC%9B%94%209%EC%9D%BC(%ED%86%A0)~10%EC%9D%BC(%EC%9D%BC)%20%C2%B7%20%EC%B2%AD%ED%8F%89%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC%0A%EC%B0%B8%EA%B0%80%EB%B9%84%20100%2C000%EC%9B%90%20%C2%B7%20%EC%B4%9D%206%EB%AA%85&amp;location=%EC%B2%AD%ED%8F%89%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC&amp;ctz=Asia/Seoul" target="_blank" rel="noopener">구글 캘린더 추가</a>
       <a class="pill" href="https://map.naver.com/p/search/%EC%B2%AD%ED%8F%89%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC" target="_blank" rel="noopener">네이버 지도 보기</a>
     </div>
   </section>
@@ -1331,6 +1364,49 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     else if (diff === 0) text = 'D-DAY';
     else text = 'D+' + Math.abs(diff);
     el.textContent = text;
+  })();
+
+  /* ---------------------------------------------------------
+     Account number copy (silent, brief text feedback)
+     --------------------------------------------------------- */
+  (function initAccountCopy() {
+    var btn = document.getElementById('acctCopy');
+    if (!btn) return;
+    var idle = btn.textContent;
+    var resetTimer = null;
+    function markCopied() {
+      btn.textContent = '복사됨';
+      btn.classList.add('is-copied');
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(function () {
+        btn.textContent = idle;
+        btn.classList.remove('is-copied');
+      }, 1600);
+    }
+    function legacyCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    btn.addEventListener('click', function () {
+      var num = btn.getAttribute('data-copy') || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).then(markCopied, function () {
+          if (legacyCopy(num)) markCopied();
+        });
+      } else if (legacyCopy(num)) {
+        markCopied();
+      }
+    });
   })();
 
   /* ---------------------------------------------------------
