@@ -260,6 +260,15 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   animation: rippleOut 2.4s cubic-bezier(.18, .62, .32, 1) forwards;
 }
 .ripple.warm { border-color: rgba(203, 102, 68, .46); }
+.rim-light {
+  position: absolute; inset: 0; z-index: 2;
+  width: 100%; height: 100%;
+  pointer-events: none; overflow: visible;
+  opacity: 0; mix-blend-mode: multiply;
+}
+.rim-arc { fill: none; stroke-linecap: round; }
+.rim-arc.soft { stroke: #df825f; stroke-opacity: .26; stroke-width: 6; }
+.rim-arc.ink { stroke: #a94f35; stroke-opacity: .68; stroke-width: 1.4; }
 @keyframes rippleOut {
   0% { transform: translate(-50%, -50%) scale(.6); opacity: 0; }
   12% { opacity: .5; }
@@ -286,9 +295,10 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 }
 .bowl-hint {
   margin: 0;
-  font-size: 13px; letter-spacing: .04em;
-  color: rgba(27, 61, 66, .68);
+  font-size: 13.5px; line-height: 1.55; letter-spacing: .025em;
+  color: rgba(27, 61, 66, .8);
   text-align: center;
+  word-break: keep-all;
 }
 .scroll-cue {
   margin-top: auto;
@@ -382,16 +392,9 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   color: var(--ink-70);
   word-break: keep-all;
 }
-.letter-sign {
-  margin: 12px 0 0;
-  text-align: right;
-  font-size: 12px; letter-spacing: .07em;
-  color: var(--ink-55);
-}
-
 .breath-wrap {
   position: relative;
-  margin: 14px auto 0;
+  margin: 30px auto 0;
   display: flex; flex-direction: column; align-items: center;
 }
 .breath-status {
@@ -707,7 +710,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 }
 .night-sky { position: absolute; inset: 0; pointer-events: none; }
 .stars { position: absolute; inset: 0; width: 100%; height: 100%; }
-.night-inner { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 62px 24px 38px; }
+.night-inner { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 62px 24px 66px; }
 .night .sec-num { color: #e8a480; }
 .night .sec-label { color: rgba(244, 239, 230, .6); }
 .night .sec-rule { background: rgba(244, 239, 230, .18); }
@@ -849,12 +852,6 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   font-size: 13px; letter-spacing: .16em;
   color: #e7a584;
 }
-.footer {
-  margin: 30px 0 0;
-  text-align: center;
-  font-size: 11px; letter-spacing: .03em;
-  color: rgba(244, 239, 230, .38);
-}
 
 /* =========================================================
    reduced motion & small tweaks
@@ -908,15 +905,19 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     </header>
 
     <div class="bowl-stage" id="bowlStage">
-      <button class="bowl-btn" id="bowlBtn" type="button" aria-label="싱잉볼 울리기">
+      <button class="bowl-btn" id="bowlBtn" type="button" aria-label="싱잉볼 울리기 — 톡 치거나 테두리를 문질러 보세요">
         <img class="bowl-art" id="bowlArt" src="hero-bowl.webp" width="668" height="430" alt="" aria-hidden="true" draggable="false">
       </button>
+      <svg class="rim-light" id="rimLight" viewBox="0 0 668 430" aria-hidden="true" focusable="false">
+        <path class="rim-arc soft" id="rimArcSoft" d=""/>
+        <path class="rim-arc ink" id="rimArcInk" d=""/>
+      </svg>
       <div class="ripple-field" id="rippleField" aria-hidden="true"></div>
     </div>
 
     <div class="hero-foot">
       <div class="dots" id="bowlDots" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p class="bowl-hint" id="bowlHint">싱잉볼을 눌러 소리를 들어 보세요</p>
+      <p class="bowl-hint" id="bowlHint">톡 치거나, 테두리를 빙글빙글 문질러 보세요</p>
     </div>
 
     <div class="scroll-cue" aria-hidden="true"><span></span><em>아래로</em></div>
@@ -975,7 +976,6 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 
     <blockquote class="letter-quote reveal">“우리는 얼마나 자주 나 자신에게 질문을 던지고 있을까요?”</blockquote>
     <p class="letter-body reveal">수많은 질문의 답을 손안의 작은 화면에서 빠르게 얻는 요즘이지만, 잠시 바깥을 향하던 시선을 거두고 내 안의 목소리에 귀 기울여 보려 합니다.</p>
-    <p class="letter-sign reveal">혜빈의 편지에서</p>
 
     <div class="breath-wrap reveal">
       <p class="breath-status" id="breathStatus">누르고 시작</p>
@@ -1217,8 +1217,6 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
         <p class="closing-quote">우리의 만남이 서로에게<br>따뜻한 새해의 선물이 되기를.</p>
         <p class="closing-sign">혜빈 드림</p>
       </div>
-
-      <p class="footer reveal">요가얘기 파티 · 2027년 1월 9일(토)~10일(일) · 청평자연휴양림</p>
     </div>
   </section>
 
@@ -1296,6 +1294,8 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     return buf;
   }
 
+  var unlockBufferCache = null;
+
   function ensureAudio() {
     if (!AudioCtx) return null;
     if (!actx) {
@@ -1329,20 +1329,26 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
       comp.connect(masterGain);
       masterGain.connect(actx.destination);
 
-      // unlock iOS Safari / KakaoTalk in-app audio with a 1-sample silent buffer
-      try {
-        var silent = actx.createBufferSource();
-        silent.buffer = actx.createBuffer(1, 1, 22050);
-        silent.connect(actx.destination);
-        silent.start(0);
-      } catch (err) {}
+      actx.onstatechange = function () {
+        if (actx && actx.state === 'running' && heroPendingStrike) {
+          heroPendingStrike = null;
+        }
+      };
     }
-    if (actx.state !== 'running') {
-      try {
-        var resuming = actx.resume();
-        if (resuming && typeof resuming.catch === 'function') resuming.catch(function () {});
-      } catch (err) {}
-    }
+    // Must run synchronously inside the user gesture handler: play a 1-sample
+    // silent buffer AND call resume(), so iOS Safari / KakaoTalk in-app WebView
+    // unlocks the AudioContext on the very first tap (and after interruptions).
+    try {
+      if (!unlockBufferCache) unlockBufferCache = actx.createBuffer(1, 1, 22050);
+      var silent = actx.createBufferSource();
+      silent.buffer = unlockBufferCache;
+      silent.connect(actx.destination);
+      silent.start(0);
+    } catch (err) {}
+    try {
+      var resuming = actx.resume();
+      if (resuming && typeof resuming.catch === 'function') resuming.catch(function () {});
+    } catch (err) {}
     return actx;
   }
 
@@ -1378,19 +1384,31 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     { ratio: 8.42, amp: 0.13, decay: 0.40 }
   ];
 
+  // Hero bowl: lift the 2.7x / 5.1x overtones so an iPhone speaker — whose
+  // small driver barely reproduces 196 Hz — hears the very first tap clearly.
+  var HERO_BOWL_PARTIALS = [
+    { ratio: 1,    amp: 0.34, decay: 1.00 },
+    { ratio: 2.71, amp: 0.60, decay: 0.80 },
+    { ratio: 5.14, amp: 0.36, decay: 0.58 },
+    { ratio: 8.42, amp: 0.15, decay: 0.42 }
+  ];
+
   function playBowl(freq, opts) {
-    if (!ensureAudio() || !actx) return;
+    if (!ensureAudio() || !actx) return null;
     opts = opts || {};
     var now = actx.currentTime + 0.004;
     var decay = opts.decay || 10.8;
     var gain = opts.gain == null ? 1 : opts.gain;
     var pan = opts.pan || 0;
+    var partials = opts.partials || BOWL_PARTIALS;
 
     var out = actx.createGain();
     out.gain.value = gain;
     attachOut(out, pan);
 
-    BOWL_PARTIALS.forEach(function (p, idx) {
+    var sources = [];
+
+    partials.forEach(function (p, idx) {
       var base = freq * p.ratio;
       var twinAmp = p.amp / 2;
       var pDecay = decay * p.decay;
@@ -1411,6 +1429,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
         g.connect(out);
         osc.start(now);
         osc.stop(now + pDecay + 0.12);
+        sources.push(osc);
       }
     });
 
@@ -1429,13 +1448,29 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
       bp.frequency.value = Math.min(4200, freq * 6.2);
       bp.Q.value = 1.1;
       var ng = actx.createGain();
-      ng.gain.setValueAtTime(0.16 * gain, now);
+      ng.gain.setValueAtTime(0.2 * gain, now);
       ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
       nSrc.connect(bp);
       bp.connect(ng);
       ng.connect(out);
       nSrc.start(now);
+      sources.push(nSrc);
     } catch (err) {}
+
+    return {
+      stop: function () {
+        var t = actx.currentTime;
+        var v = 0.0001;
+        try { v = Math.max(0.0001, out.gain.value); } catch (err) {}
+        try { out.gain.cancelScheduledValues(t); } catch (err) {}
+        try { out.gain.setValueAtTime(v, t); } catch (err) {}
+        try { out.gain.setTargetAtTime(0.0001, t, 0.02); } catch (err) {}
+        window.setTimeout(function () {
+          sources.forEach(function (s) { try { s.stop(); } catch (err) {} });
+          try { out.disconnect(); } catch (err) {}
+        }, 240);
+      }
+    };
   }
 
   function playChime(freq, opts) {
@@ -1466,70 +1501,152 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     });
   }
 
-  /* sustained rim-rubbing tone */
-  var rubNodes = null;
+  /* ---------------------------------------------------------
+     Sustained rim-rubbing drone — wood gliding on bronze
+     Pure sine partials (1x / ~2.71x / ~5.0x) as gently detuned
+     twin pairs (1.1–1.8 Hz beating), a whisper of band-passed
+     friction noise, and a velocity-tracked lowpass that opens
+     from a warm hum to a clear singing ring.
+     --------------------------------------------------------- */
+  var rub = null;
+  var noiseBufferCache = null;
+
+  function getFrictionNoise() {
+    if (!noiseBufferCache && actx) {
+      var len = Math.floor(actx.sampleRate * 2.4);
+      var buf = actx.createBuffer(1, len, actx.sampleRate);
+      var d = buf.getChannelData(0);
+      // soft pink-ish friction: smoothed noise with a little air
+      var b0 = 0, b1 = 0, b2 = 0;
+      for (var i = 0; i < len; i++) {
+        var white = Math.random() * 2 - 1;
+        b0 = 0.99765 * b0 + white * 0.0990460;
+        b1 = 0.96300 * b1 + white * 0.2965164;
+        b2 = 0.57000 * b2 + white * 1.0526913;
+        d[i] = (b0 + b1 + b2 + white * 0.1848) * 0.16;
+      }
+      noiseBufferCache = buf;
+    }
+    return noiseBufferCache;
+  }
+
   function startRub(freq) {
-    if (!ensureAudio() || !actx || rubNodes) return;
-    var now = actx.currentTime;
+    if (!ensureAudio() || !actx || rub) return;
+    var t = actx.currentTime;
+
     var out = actx.createGain();
-    out.gain.value = 0.0001;
-    out.gain.linearRampToValueAtTime(0.05, now + 0.25);
+    out.gain.setValueAtTime(0.0001, t);
     out.connect(dryBus);
     var send = actx.createGain();
-    send.gain.value = 0.5;
+    send.gain.value = 0.58;
     out.connect(send);
     send.connect(reverbIn);
 
-    var oscs = [];
-    var partials = [
-      { r: 1, a: 0.5 },
-      { r: 2.71, a: 0.3 },
-      { r: 5.14, a: 0.18 },
-      { r: 8.42, a: 0.1 }
+    var tone = actx.createBiquadFilter();
+    tone.type = 'lowpass';
+    tone.frequency.setValueAtTime(360, t);
+    tone.Q.value = 0.6;
+    tone.connect(out);
+
+    var layers = [
+      { ratio: 1.0,  beat: 1.4, slow: 0.30, fast: 0.24 },   // warm low body
+      { ratio: 2.71, beat: 1.8, slow: 0.075, fast: 0.34 },   // singing partial
+      { ratio: 5.0,  beat: 1.1, slow: 0.008, fast: 0.13 },   // airy shimmer
+      { ratio: 8.05, beat: 1.6, slow: 0.0,   fast: 0.028 }   // faint brass sheen
     ];
-    partials.forEach(function (p) {
+    var oscs = [];
+    var layerNodes = [];
+
+    layers.forEach(function (L) {
+      var g = actx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.connect(tone);
       for (var k = 0; k < 2; k++) {
         var sign = k === 0 ? -1 : 1;
         var o = actx.createOscillator();
         o.type = 'sine';
-        o.frequency.value = freq * p.r + sign * 1.1;
-        var g = actx.createGain();
-        g.gain.value = p.a;
-        var lfo = actx.createOscillator();
-        lfo.frequency.value = 5 + Math.random() * 1.4;
-        var lg = actx.createGain();
-        lg.gain.value = p.a * 0.26;
-        lfo.connect(lg);
-        lg.connect(g.gain);
-        lfo.start();
-        o.connect(g);
-        g.connect(out);
-        o.start();
-        oscs.push(o, lfo);
+        o.frequency.value = freq * L.ratio + sign * (L.beat / 2);
+        var og = actx.createGain();
+        og.gain.value = 0.5;
+        o.connect(og);
+        og.connect(g);
+        o.start(t);
+        oscs.push(o);
       }
+      layerNodes.push({ gain: g, slow: L.slow, fast: L.fast });
     });
-    rubNodes = { out: out, oscs: oscs };
+
+    // wooden-mallet / bronze friction whisper — only audible while moving
+    var noiseGain = actx.createGain();
+    noiseGain.gain.setValueAtTime(0.0001, t);
+    var noiseBp = actx.createBiquadFilter();
+    noiseBp.type = 'bandpass';
+    noiseBp.frequency.setValueAtTime(760, t);
+    noiseBp.Q.value = 1.15;
+    var nSrc = actx.createBufferSource();
+    nSrc.buffer = getFrictionNoise();
+    nSrc.loop = true;
+    nSrc.connect(noiseBp);
+    noiseBp.connect(noiseGain);
+    noiseGain.connect(out);
+    nSrc.start(t);
+    oscs.push(nSrc);
+
+    rub = {
+      out: out,
+      tone: tone,
+      noiseBp: noiseBp,
+      noiseGain: noiseGain,
+      layers: layerNodes,
+      oscs: oscs,
+      speed: 0,
+      level: 0.0001
+    };
+    applyRubLevels(rub, 0.08);
+  }
+
+  function applyRubLevels(r, speed) {
+    if (!actx) return;
+    var t = actx.currentTime;
+    var s = Math.max(0, Math.min(1, speed));
+    // whisper-soft warm hum at slow rub → fuller crystalline ring as it speeds up
+    var lvl = 0.05 + Math.pow(s, 0.85) * 0.07;
+    r.level = lvl;
+    r.out.gain.setTargetAtTime(lvl, t, 0.09);
+    // subtle lowpass opening: slow ~340 Hz hum → faster ~1900 Hz singing ring
+    r.tone.frequency.setTargetAtTime(340 + Math.pow(s, 1.15) * 1650, t, 0.09);
+    r.layers.forEach(function (L) {
+      var amp = L.slow + (L.fast - L.slow) * Math.pow(s, 0.9);
+      L.gain.gain.setTargetAtTime(Math.max(0.0001, amp), t, 0.1);
+    });
+    // friction whisper: about -34 dB at a slow rub → -28 dB when moving faster
+    r.noiseBp.frequency.setTargetAtTime(620 + s * 900, t, 0.08);
+    r.noiseGain.gain.setTargetAtTime(0.004 + s * 0.036, t, 0.07);
   }
 
   function updateRub(speed) {
-    if (!rubNodes || !actx) return;
-    var v = 0.02 + Math.min(1, Math.max(0, speed)) * 0.14;
-    rubNodes.out.gain.setTargetAtTime(v, actx.currentTime, 0.09);
+    if (!rub || !actx) return;
+    rub.speed = Math.max(0, Math.min(1, speed));
+    applyRubLevels(rub, rub.speed);
   }
 
   function stopRub() {
-    if (!rubNodes || !actx) return;
-    var cur = rubNodes;
-    rubNodes = null;
-    var now = actx.currentTime;
+    if (!rub || !actx) return;
+    var cur = rub;
+    rub = null;
+    var t = actx.currentTime;
     try {
-      cur.out.gain.cancelScheduledValues(now);
-      cur.out.gain.setTargetAtTime(0.0001, now, 0.24);
+      cur.out.gain.cancelScheduledValues(t);
+      cur.out.gain.setValueAtTime(Math.max(0.0001, cur.level), t);
+      // long silky exponential tail (~2.5 s to silence)
+      cur.out.gain.setTargetAtTime(0.0001, t, 0.72);
+      cur.tone.frequency.setTargetAtTime(240, t, 0.7);
+      cur.noiseGain.gain.setTargetAtTime(0.0001, t, 0.18);
     } catch (err) {}
     window.setTimeout(function () {
       cur.oscs.forEach(function (o) { try { o.stop(); } catch (err) {} });
       try { cur.out.disconnect(); } catch (err) {}
-    }, 1400);
+    }, 4200);
   }
 
   /* ---------------------------------------------------------
@@ -1561,11 +1678,23 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   var bowlStage = document.getElementById('bowlStage');
   var bowlBtn = document.getElementById('bowlBtn');
   var rippleField = document.getElementById('rippleField');
+  var rimLight = document.getElementById('rimLight');
+  var rimArcSoft = document.getElementById('rimArcSoft');
+  var rimArcInk = document.getElementById('rimArcInk');
   var dots = Array.prototype.slice.call(document.querySelectorAll('#bowlDots i'));
   var ringCount = 0;
   var lastPointerRing = 0;
   var pointer = null;
   var rubbing = false;
+  var heroPendingStrike = null;
+  var heroStrikeAt = 0;
+  var rubTarget = 0;
+  var rubLevel = 0;
+  var rubRaf = 0;
+  var rubLastMove = 0;
+  var rimTheta = -0.9;
+  // rim ellipse in hero-bowl.webp's 668x430 coordinate space
+  var RIM = { cx: 312, cy: 152, rx: 262, ry: 49 };
 
   function spawnRipple(delay, scale, warm) {
     var el = document.createElement('span');
@@ -1576,9 +1705,45 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     window.setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2700 + (delay || 0));
   }
 
+  function rimPoint(th) {
+    return [RIM.cx + RIM.rx * Math.cos(th), RIM.cy + RIM.ry * Math.sin(th)];
+  }
+
+  function rimArcPath(th, half) {
+    var a1 = th - half, a2 = th + half;
+    var p1 = rimPoint(a1), p2 = rimPoint(a2);
+    var large = (a2 - a1) > Math.PI ? 1 : 0;
+    return 'M' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) +
+      ' A ' + RIM.rx + ' ' + RIM.ry + ' 0 ' + large + ' 1 ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+  }
+
+  function setRimHighlight(th, speed) {
+    if (!rimLight || !rimArcInk || !rimArcSoft) return;
+    var half = 0.14 + speed * 0.30;
+    rimArcInk.setAttribute('d', rimArcPath(th, half));
+    rimArcSoft.setAttribute('d', rimArcPath(th, half * 1.45 + 0.06));
+    rimArcInk.setAttribute('stroke-width', (1.1 + speed * 0.8).toFixed(2));
+    rimArcSoft.setAttribute('stroke-width', (4.5 + speed * 3.5).toFixed(2));
+    rimLight.style.transition = 'none';
+    rimLight.style.opacity = String(Math.min(1, 0.28 + speed * 0.5));
+  }
+
+  function fadeRimHighlight() {
+    if (!rimLight) return;
+    rimLight.style.transition = 'opacity 1.15s cubic-bezier(.22, .61, .36, 1)';
+    rimLight.style.opacity = '0';
+  }
+
+  function fireHeroStrike() {
+    var h = playBowl(196, { gain: 1, decay: 10.8, pan: 0, partials: HERO_BOWL_PARTIALS });
+    heroStrikeAt = performance.now();
+    heroPendingStrike = (actx && actx.state !== 'running') ? h : null;
+    return h;
+  }
+
   function ringBowl() {
     ensureAudio();
-    playBowl(196, { gain: 1, decay: 10.8, pan: 0 });
+    fireHeroStrike();
     spawnRipple(0, 1.55, false);
     spawnRipple(240, 1.95, true);
     spawnRipple(520, 2.3, false);
@@ -1593,9 +1758,49 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     }
   }
 
-  function stageCenter() {
-    var r = bowlStage.getBoundingClientRect();
-    return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.56, w: r.width };
+  // iOS Safari can leave a context created during pointerdown suspended until
+  // the touch's end (touchend / click) is processed. If the strike was scheduled
+  // while suspended, swap it for a fresh one inside that activation-valid event
+  // so the very first tap is never swallowed silently.
+  function retryPendingStrike() {
+    if (!heroPendingStrike) return;
+    if (actx && actx.state === 'running') { heroPendingStrike = null; return; }
+    // A fresh strike is already queued from this same touch sequence — the
+    // silent-buffer resume in ensureAudio() will let it sound; don't stack another.
+    if (performance.now() - heroStrikeAt < 70) return;
+    var prev = heroPendingStrike;
+    heroPendingStrike = null;
+    try { if (prev && prev.stop) prev.stop(); } catch (err) {}
+    ensureAudio();
+    fireHeroStrike();
+  }
+
+  function rimInfo(e) {
+    var r = bowlBtn.getBoundingClientRect();
+    var vx = (e.clientX - r.left) / (r.width || 1) * 668;
+    var vy = (e.clientY - r.top) / (r.height || 1) * 430;
+    var nx = (vx - RIM.cx) / RIM.rx;
+    var ny = (vy - RIM.cy) / RIM.ry;
+    return { th: Math.atan2(ny, nx), rad: Math.sqrt(nx * nx + ny * ny), vx: vx, vy: vy };
+  }
+
+  function startRubLoop() {
+    if (rubRaf) return;
+    var last = performance.now();
+    function tick(now) {
+      if (!rubbing) { rubRaf = 0; return; }
+      var dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+      last = now;
+      var idle = now - rubLastMove > 70;
+      var target = idle ? 0.05 : rubTarget;
+      var tau = target > rubLevel ? 0.1 : 0.24;
+      var k = 1 - Math.exp(-dt / tau);
+      rubLevel += (target - rubLevel) * k;
+      updateRub(rubLevel);
+      setRimHighlight(rimTheta, rubLevel);
+      rubRaf = requestAnimationFrame(tick);
+    }
+    rubRaf = requestAnimationFrame(tick);
   }
 
   bowlBtn.addEventListener('pointerdown', function (e) {
@@ -1603,13 +1808,16 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     ensureAudio();
     if (pointer) return;
     lastPointerRing = performance.now();
-    var c = stageCenter();
+    var info = rimInfo(e);
     pointer = {
       id: e.pointerId,
-      lastAngle: Math.atan2(e.clientY - c.y, e.clientX - c.x),
+      lastAngle: info.th,
       lastTime: performance.now(),
+      lastX: e.clientX,
+      lastY: e.clientY,
       acc: 0,
-      lastRipple: 0
+      moved: 0,
+      speed: 0
     };
     try { bowlBtn.setPointerCapture(e.pointerId); } catch (err) {}
     ringBowl();
@@ -1618,31 +1826,40 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   bowlBtn.addEventListener('pointermove', function (e) {
     if (!pointer || e.pointerId !== pointer.id) return;
     var now = performance.now();
-    var c = stageCenter();
-    var dx = e.clientX - c.x;
-    var dy = e.clientY - c.y;
-    var dist = Math.sqrt(dx * dx + dy * dy);
-    var ang = Math.atan2(dy, dx);
-    var dA = ang - pointer.lastAngle;
+    var info = rimInfo(e);
+    var dx = e.clientX - pointer.lastX;
+    var dy = e.clientY - pointer.lastY;
+    var dA = info.th - pointer.lastAngle;
     while (dA > Math.PI) dA -= Math.PI * 2;
     while (dA < -Math.PI) dA += Math.PI * 2;
     var dt = Math.max(8, now - pointer.lastTime);
-    var speed = Math.abs(dA) / (dt / 1000);
-    pointer.acc += Math.abs(dA);
-    pointer.lastAngle = ang;
-    pointer.lastTime = now;
+    var omega = Math.abs(dA) / (dt / 1000);
+    var lin = Math.sqrt(dx * dx + dy * dy) / (dt / 1000);
+    var rect = bowlBtn.getBoundingClientRect();
+    var normLin = lin / Math.max(120, rect.width * 1.15);
 
-    if (dist > c.w * 0.16 && pointer.acc > 0.22) {
+    pointer.acc += Math.abs(dA);
+    pointer.moved += Math.sqrt(dx * dx + dy * dy);
+    pointer.speed = Math.max(omega / 3.4, normLin * 0.85);
+    pointer.lastAngle = info.th;
+    pointer.lastTime = now;
+    pointer.lastX = e.clientX;
+    pointer.lastY = e.clientY;
+    rimTheta = info.th;
+
+    var inBand = info.rad > 0.18 && info.rad < 1.55;
+    if (inBand && (pointer.acc > 0.18 || pointer.moved > 12)) {
       if (!rubbing) {
         rubbing = true;
+        rubLevel = 0.06;
         bowlBtn.classList.add('is-rubbing');
         startRub(196);
+        rubLastMove = now;
+        startRubLoop();
       }
-      updateRub(Math.min(1, speed / 2.6));
-      if (now - pointer.lastRipple > 330) {
-        pointer.lastRipple = now;
-        spawnRipple(0, 1.3 + Math.min(0.4, speed * 0.14), true);
-      }
+      rubTarget = Math.min(1, Math.max(0.04, pointer.speed));
+      rubLastMove = now;
+      setRimHighlight(rimTheta, rubLevel);
     }
   });
 
@@ -1653,17 +1870,50 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
       rubbing = false;
       bowlBtn.classList.remove('is-rubbing');
       stopRub();
+      fadeRimHighlight();
     }
+    retryPendingStrike();
   }
   bowlBtn.addEventListener('pointerup', endPointer);
   bowlBtn.addEventListener('pointercancel', endPointer);
   bowlBtn.addEventListener('lostpointercapture', endPointer);
+  bowlBtn.addEventListener('pointerleave', function (e) {
+    if (!pointer || e.pointerId !== pointer.id) return;
+    var captured = false;
+    try { captured = bowlBtn.hasPointerCapture(e.pointerId); } catch (err) {}
+    if (!captured) endPointer(e);
+  });
   window.addEventListener('pointerup', endPointer);
   window.addEventListener('pointercancel', endPointer);
 
+  // Touch-sequence fallback for iOS Safari: unlock as early as possible on
+  // touchstart, and at touchend retry a strike that stayed suspended. Scoped to
+  // the bowl stage so the silent checklist and gift box never touch audio.
+  bowlStage.addEventListener('touchstart', function () {
+    ensureAudio();
+  }, { passive: false });
+  bowlStage.addEventListener('touchend', function () {
+    ensureAudio();
+    retryPendingStrike();
+    if (!('PointerEvent' in window) && performance.now() - lastPointerRing > 400) {
+      lastPointerRing = performance.now();
+      ringBowl();
+    }
+  }, { passive: false });
+
   // keyboard activation (Enter/Space) produces a click with detail 0
   bowlBtn.addEventListener('click', function (e) {
-    if (e.detail === 0 || performance.now() - lastPointerRing > 500) {
+    if (e.detail === 0) {
+      ensureAudio();
+      ringBowl();
+      return;
+    }
+    if (heroPendingStrike) {
+      ensureAudio();
+      retryPendingStrike();
+      return;
+    }
+    if (performance.now() - lastPointerRing > 900) {
       ensureAudio();
       ringBowl();
     }
@@ -2012,7 +2262,15 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     breathCount: function () { return breathCount; },
     breathState: function () { return breathState; },
     launchCount: function () { return launchIndex; },
-    muted: function () { return muted; }
+    muted: function () { return muted; },
+    rubActive: function () { return !!rub; },
+    rubSpeed: function () { return rub ? rub.speed : 0; },
+    rubLevel: function () { return rub ? rub.level : 0; },
+    rubFilter: function () { return rub ? rub.tone.frequency.value : 0; },
+    rubRing: function () { return rub ? rub.layers[1].gain.gain.value : 0; },
+    rubNoise: function () { return rub ? rub.noiseGain.gain.value : 0; },
+    heroPending: function () { return !!heroPendingStrike; },
+    rimOpacity: function () { return rimLight ? parseFloat(rimLight.style.opacity || '0') : 0; }
   };
 })();
 </script>
