@@ -157,6 +157,8 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   color: var(--ink-70);
   word-break: keep-all;
 }
+.sec-intro + .sec-intro { margin-top: 12px; }
+.sec-intro + .sec-intro.sec-intro-tight { margin-top: 2px; }
 
 /* =========================================================
    1. HERO
@@ -421,6 +423,15 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   margin: 0;
   font-size: 14.5px; line-height: 1.92;
   color: var(--ink-70);
+  word-break: keep-all;
+}
+.letter-body + .letter-body { margin-top: 14px; }
+.letter-ask {
+  margin: 20px 0 0;
+  font-family: var(--serif);
+  font-size: 16.5px; font-weight: 500; line-height: 1.65;
+  letter-spacing: .01em;
+  color: var(--ink);
   word-break: keep-all;
 }
 .breath-wrap {
@@ -737,6 +748,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   color: var(--ink-55);
   word-break: keep-all;
 }
+.share-sub + .share-sub { margin-top: 10px; }
 
 /* =========================================================
    6. CLOSING — twilight night sky & lanterns
@@ -888,11 +900,25 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   border-top: 1px solid rgba(244, 239, 230, .16);
   text-align: center;
 }
+.closing-body {
+  margin: 0;
+  font-size: 13.5px; line-height: 1.9;
+  color: rgba(244, 239, 230, .76);
+  word-break: keep-all;
+}
+.closing-body + .closing-body { margin-top: 6px; }
 .closing-quote {
-  margin: 0 0 14px;
+  margin: 24px 0 16px;
   font-family: var(--serif);
   font-weight: 400;
   font-size: 19px; line-height: 1.85; letter-spacing: .02em;
+  color: #f7ecdc;
+  word-break: keep-all;
+}
+.closing-date {
+  margin: 0 0 16px;
+  font-family: var(--serif);
+  font-size: 15.5px; font-weight: 500; line-height: 1.6; letter-spacing: .02em;
   color: #f7ecdc;
   word-break: keep-all;
 }
@@ -988,7 +1014,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
       </div>
       <div class="info-row">
         <dt>장소</dt>
-        <dd>청평자연휴양림</dd>
+        <dd>청평자연휴양림 P-7</dd>
       </div>
       <div class="info-row">
         <dt>인원</dt>
@@ -1016,7 +1042,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     </dl>
 
     <div class="pill-row reveal">
-      <a class="pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=After%20YOGA%20Retreat&amp;dates=20270109/20270111&amp;details=%EC%83%88%ED%95%B4%2C%201%EB%B0%95%202%EC%9D%BC%20%EB%A6%AC%ED%8A%B8%EB%A6%BF%0A2027%EB%85%84%201%EC%9B%94%209%EC%9D%BC(%ED%86%A0)~10%EC%9D%BC(%EC%9D%BC)%20%C2%B7%20%EC%B2%AD%ED%8F%89%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC%0A%EC%B0%B8%EA%B0%80%EB%B9%84%20100%2C000%EC%9B%90%20%C2%B7%20%EC%B4%9D%206%EB%AA%85&amp;location=%EC%B2%AD%ED%8F%89%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC&amp;ctz=Asia/Seoul" target="_blank" rel="noopener">구글 캘린더 추가</a>
+      <a class="pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=After%20YOGA%20Retreat&amp;dates=20270109/20270111&amp;details=%EC%83%88%ED%95%B4%2C%201%EB%B0%95%202%EC%9D%BC%20%EB%A6%AC%ED%8A%B8%EB%A6%BF%0A2027%EB%85%84%201%EC%9B%94%209%EC%9D%BC(%ED%86%A0)~10%EC%9D%BC(%EC%9D%BC)%20%C2%B7%20%EC%B2%AD%ED%8F%89%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC%0A%EC%B0%B8%EA%B0%80%EB%B9%84%20100%2C000%EC%9B%90%20%C2%B7%20%EC%B4%9D%206%EB%AA%85&amp;location=%EC%B2%AD%ED%8F%89%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC%20P-7&amp;ctz=Asia/Seoul" target="_blank" rel="noopener">구글 캘린더 추가</a>
       <a class="pill" href="https://map.naver.com/p/search/%EC%B2%AD%ED%8F%89%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC" target="_blank" rel="noopener">네이버 지도 보기</a>
     </div>
   </section>
@@ -1032,6 +1058,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 
     <blockquote class="letter-quote reveal">“우리는 얼마나 자주 나 자신에게 질문을 던지고 있을까요?”</blockquote>
     <p class="letter-body reveal">수많은 질문의 답을 손안의 작은 화면에서 빠르게 얻는 요즘이지만, 잠시 바깥을 향하던 시선을 거두고 내 안의 목소리에 귀 기울여 보려 합니다.</p>
+    <p class="letter-body reveal">쉼 없이 변화하는 세상의 속도에 휩쓸리기보다, 잠시 그 흐름에서 한 발짝 물러나 보려 합니다.</p>
 
     <div class="breath-wrap reveal">
       <p class="breath-status" id="breathStatus">누르고 시작</p>
@@ -1103,6 +1130,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
         <span class="q-text">진정으로 내가 원하는 것은 무엇인지</span>
       </li>
     </ol>
+    <p class="letter-ask reveal">스스로에게 이런 질문을 던져본 적 있으신가요?</p>
   </section>
 
   <!-- ================= 4. CHECKLIST & GIFT ================= -->
@@ -1187,6 +1215,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     </header>
     <h2 class="sec-title reveal" id="share-title">함께 나누고 싶은 것</h2>
     <p class="sec-intro reveal">서로 다른 삶을 살아온 우리가 한자리에 모여 각자의 경험과 생각, 에너지를 나누어 보려 합니다. 누군가의 이야기가 나에게 새로운 시선이 되고, 누군가의 경험이 내가 미처 발견하지 못했던 모습을 비추는 영감이 될지도 모르니까요.</p>
+    <p class="sec-intro sec-intro-tight reveal">타인의 세계를 들여다보는 일은 어쩌면 나 자신의 세계를 조금 더 깊이 이해하는 일이기도 합니다.</p>
 
     <div class="bowls-grid reveal">
       <button class="small-bowl" type="button" data-freq="262" aria-label="책 한 권, 작은 싱잉볼 울리기">
@@ -1252,6 +1281,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 
     <p class="share-line reveal">꼭 책이나 물건이 아니어도 괜찮아요.</p>
     <p class="share-sub reveal">내가 좋아하는 것, 함께 나누고 싶은 생각과 이야기를 자유롭게 가져와 주세요.</p>
+    <p class="share-sub reveal">우리가 각자의 것을 가져와 서로의 세계를 조금씩 나누는 시간입니다.</p>
   </section>
 
   <!-- ================= 6. CLOSING NIGHT ================= -->
@@ -1316,8 +1346,11 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
       </div>
 
       <div class="closing reveal">
+        <p class="closing-body">새해의 시작, 잠시 일상에서 벗어나 몸과 마음을 정화하고 온전히 나에게 집중해 보아요.</p>
+        <p class="closing-body">서로의 다름을 존중하고, 각자의 존재를 있는 그대로 바라보며, 함께 머무는 시간 속에서 새로운 영감을 발견하기를 바랍니다.</p>
         <p class="closing-quote">우리의 만남이 서로에게<br>따뜻한 새해의 선물이 되기를.</p>
-        <p class="closing-sign">혜빈 드림</p>
+        <p class="closing-date">2027년 1월 9일, 반갑게 만나요.</p>
+        <p class="closing-sign">박혜빈 드림</p>
       </div>
     </div>
   </section>
